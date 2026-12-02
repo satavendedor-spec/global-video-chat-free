@@ -13,7 +13,7 @@
       margin: 0;
       padding: 14px;
     }
-    .app-wrap { max-width: 960px; margin: 0 auto; }
+    .app-wrap { max-width: 980px; margin: 0 auto; }
     .topbar {
       background: #1877f2;
       color: #fff;
@@ -22,6 +22,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 12px;
     }
     .brand { font-size: 20px; font-weight: bold; }
@@ -34,23 +35,26 @@
     }
     .nav-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-bottom: 14px;
+    }
+    @media (max-width: 560px) {
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
     }
     .tab-btn {
       background: #181d28;
       color: #cbd5e1;
       border: 1px solid #2b354b;
       border-radius: 12px;
-      padding: 12px 8px;
+      padding: 10px 6px;
       font-weight: bold;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      font-size: 13px;
+      font-size: 12px;
     }
     .tab-btn.active {
       background: #1877f2;
@@ -68,6 +72,8 @@
       color: #fff;
       margin-top: 4px;
     }
+    .key-row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+    .key-row input { margin-top: 0; }
     button.action {
       padding: 10px 14px;
       border: 0;
@@ -83,7 +89,7 @@
     button.red { background: #ef4444; color: #fff; }
     .feed-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 12px;
     }
     .user-card {
@@ -96,7 +102,7 @@
     .photo-stage {
       position: relative;
       width: 100%;
-      height: 210px;
+      height: 205px;
       background: #090c10;
     }
     .photo-stage img {
@@ -136,7 +142,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
     }
     .cam-call-btn:disabled {
       background: #475569;
@@ -145,17 +150,48 @@
     }
     .card-info { padding: 10px; }
     .card-btns { display: flex; gap: 6px; padding: 0 10px; }
-    .card-btns button { flex: 1; margin-top: 4px; padding: 8px; font-size: 12px; border-radius: 8px; border: 0; font-weight: bold; cursor: pointer; }
+    .card-btns button {
+      flex: 1; margin-top: 4px; padding: 8px; font-size: 12px;
+      border-radius: 8px; border: 0; font-weight: bold; cursor: pointer;
+    }
     .muted { color: #94a3b8; font-size: 13px; }
     video { width: 100%; max-height: 260px; border-radius: 12px; background: #000; }
+    .live-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 10px; margin-bottom: 10px;
+    }
+    .viewer-badge {
+      background: #0f131a; border: 1px solid #2e3b54;
+      padding: 6px 12px; border-radius: 999px; font-weight: bold; font-size: 13px;
+    }
+    .viewer-list {
+      list-style: none; padding: 0; margin: 8px 0 0;
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .viewer-pill {
+      background: #0f131a; border: 1px solid #283144;
+      padding: 5px 10px; border-radius: 999px; font-size: 12px;
+    }
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .album-item {
+      background: #0f131a; border: 1px solid #283144;
+      border-radius: 10px; overflow: hidden; padding: 6px;
+    }
+    .album-item img, .album-item video {
+      width: 100%; height: 130px; object-fit: cover; border-radius: 8px;
+    }
+    .news-card {
+      background: #0f131a; border: 1px solid #283144;
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
     .messenger-box {
-      height: 210px;
-      overflow-y: auto;
-      background: #0f131a;
-      border: 1px solid #283144;
-      border-radius: 10px;
-      padding: 10px;
-      margin: 10px 0;
+      height: 200px; overflow-y: auto; background: #0f131a;
+      border: 1px solid #283144; border-radius: 10px; padding: 10px; margin: 10px 0;
     }
     .msg-item { margin-bottom: 8px; font-size: 14px; }
   </style>
@@ -164,38 +200,70 @@
   <div class="app-wrap">
     <div class="topbar">
       <div class="brand">FaceWave</div>
-      <small id="topStatus">Carregando...</small>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <small id="topStatus">Carregando...</small>
+        <button id="btnDeactivateAccount" class="gray hidden" style="margin:0; padding:6px 10px; border:0; border-radius:8px; cursor:pointer; font-size:12px; font-weight:bold;">Desativar / Sair</button>
+      </div>
     </div>
 
-    <!-- CAIXA INICIAL DE CADASTRO RÁPIDO DO PERFIL -->
-    <div id="quickRegisterBox" class="panel">
-      <h3 style="margin-top:0;">Cadastrar Perfil no FaceWave</h3>
-      <p class="muted">Preencha seus dados para aparecer no perfil, enviar/receber amizades, usar o Messenger e ligar por vídeo.</p>
-      <label>Seu Nome</label>
-      <input id="regName" type="text" placeholder="Digite seu nome..." />
+    <!-- TELA DE CADASTRO ÚNICO OU LOGIN POR PALAVRA-CHAVE -->
+    <div id="authGateBox" class="panel">
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <button id="modeRegisterTab" class="blue" style="margin:0; padding:8px 12px; border:0; border-radius:8px; font-weight:bold; cursor:pointer;">Novo Cadastro</button>
+        <button id="modeLoginTab" class="gray" style="margin:0; padding:8px 12px; border:0; border-radius:8px; font-weight:bold; cursor:pointer;">Já Sou Cadastrado (Login)</button>
+      </div>
 
-      <label>Cidade / País</label>
-      <input id="regCity" type="text" placeholder="Ex.: Joinville, Brasil" />
+      <!-- NOVO CADASTRO (NOME ÚNICO + PALAVRA-CHAVE ALEATÓRIA) -->
+      <div id="registerForm">
+        <h3 style="margin-top:0;">Criar Perfil Único no FaceWave</h3>
+        <p class="muted">Nomes iguais não são permitidos. Guarde sua palavra-chave aleatória para entrar novamente caso desative/saia.</p>
 
-      <label>Foto de perfil (URL ou arquivo do aparelho)</label>
-      <input id="regPhotoUrl" type="url" placeholder="https://..." />
-      <input id="regPhotoFile" type="file" accept="image/*" />
+        <label>Seu Nome Único</label>
+        <input id="regName" type="text" placeholder="Ex.: Jean Carlos" />
 
-      <label>Status sobre a imagem</label>
-      <select id="regStatus">
-        <option value="online">Online</option>
-        <option value="offline">Offline</option>
-      </select>
+        <label>Palavra-chave aleatória de acesso</label>
+        <div class="key-row">
+          <input id="regPasskey" type="text" readonly />
+          <button id="btnGenPasskey" type="button" class="gray" style="margin:0; padding:10px 12px; border:0; border-radius:9px; font-weight:bold; cursor:pointer;">Gerar Nova</button>
+        </div>
 
-      <label>Bio / Recado</label>
-      <textarea id="regBio" rows="2" placeholder="Ex.: Conversas, lives e chamadas de vídeo"></textarea>
+        <label>Cidade / País</label>
+        <input id="regCity" type="text" placeholder="Ex.: Joinville, Brasil" />
 
-      <button id="btnCreateProfile" class="action">Salvar e Entrar</button>
-      <span id="regFeedback" class="muted" style="margin-left:10px;"></span>
+        <label>Foto de perfil (URL ou arquivo do aparelho)</label>
+        <input id="regPhotoUrl" type="url" placeholder="https://..." />
+        <input id="regPhotoFile" type="file" accept="image/*" />
+
+        <label>Status sobre a imagem</label>
+        <select id="regStatus">
+          <option value="online">Online</option>
+          <option value="offline">Offline</option>
+        </select>
+
+        <label>Bio / Recado</label>
+        <textarea id="regBio" rows="2" placeholder="Ex.: Conversas, lives e chamadas de vídeo"></textarea>
+
+        <button id="btnCreateProfile" class="action">Cadastrar e Entrar</button>
+        <p id="regFeedback" class="muted"></p>
+      </div>
+
+      <!-- LOGIN PARA QUEM JÁ É CADASTRADO -->
+      <div id="loginForm" class="hidden">
+        <h3 style="margin-top:0;">Entrar com Conta Cadastrada</h3>
+        <label>Nome do Perfil</label>
+        <input id="loginName" type="text" placeholder="Digite seu nome cadastrado" />
+
+        <label>Palavra-chave</label>
+        <input id="loginPasskey" type="text" placeholder="Digite sua palavra-chave" />
+
+        <button id="btnDoLogin" class="action">Entrar</button>
+        <p id="loginFeedback" class="muted"></p>
+      </div>
     </div>
 
-    <!-- QUADRO COM OS 3 ÍCONES DE NAVEGAÇÃO -->
+    <!-- APP PRINCIPAL -->
     <div id="mainApp" class="hidden">
+      <!-- 4 ABAS: USUÁRIOS, LIVE, NOTÍCIAS, MEU PERFIL -->
       <div class="nav-tabs">
         <button id="tabUsers" class="tab-btn active" type="button">
           <span>👥</span>
@@ -205,13 +273,17 @@
           <span>📹</span>
           <span>Iniciar Live</span>
         </button>
+        <button id="tabNews" class="tab-btn" type="button">
+          <span>📰</span>
+          <span>Notícias</span>
+        </button>
         <button id="tabMyProfile" class="tab-btn" type="button">
           <span>🙋</span>
           <span>Meu Perfil</span>
         </button>
       </div>
 
-      <!-- SEÇÃO 1: PERFIL DE USUÁRIOS + SOLICITAÇÃO DE AMIZADE + BOTÃO DE CÂMERA NA FOTO -->
+      <!-- 1. PERFIL DE USUÁRIOS -->
       <div id="sectionUsers" class="panel">
         <h3 style="margin-top:0;">Perfil de Usuários</h3>
         <p class="muted">Toque no ícone de câmera sobre a foto de quem está Online para ligar direto, ou envie solicitação de amizade.</p>
@@ -224,19 +296,48 @@
         <div id="usersFeed" class="feed-grid"></div>
       </div>
 
-      <!-- SEÇÃO 2: INICIAR LIVE -->
+      <!-- 2. INICIAR LIVE + CONTADOR + LISTA COM LIMITE DE EXIBIÇÃO -->
       <div id="sectionLive" class="panel hidden">
-        <h3 style="margin-top:0;">Iniciar Live</h3>
-        <p class="muted">Abra sua câmera e microfone para iniciar uma transmissão ao vivo.</p>
+        <div class="live-header">
+          <h3 style="margin:0;">Iniciar Live</h3>
+          <div class="viewer-badge">👁️ <span id="viewerCountNumber">0</span> assistindo</div>
+        </div>
+
         <video id="liveVideo" autoplay muted playsinline></video>
         <div>
           <button id="btnStartLive" class="action">Começar Live</button>
           <button id="btnStopLive" class="red action">Encerrar Live</button>
         </div>
         <p id="liveInfo" class="muted">Live desligada.</p>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid #283144;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <strong>Pessoas assistindo a Live</strong>
+            <div style="width:190px;">
+              <label style="margin-top:0;">Limite na lista:</label>
+              <select id="viewerLimitSelect" style="margin-top:2px; padding:6px;">
+                <option value="5">Mostrar até 5</option>
+                <option value="10" selected>Mostrar até 10</option>
+                <option value="20">Mostrar até 20</option>
+                <option value="all">Mostrar todos</option>
+              </select>
+            </div>
+          </div>
+          <ul id="liveViewersList" class="viewer-list"></ul>
+        </div>
       </div>
 
-      <!-- SEÇÃO 3: MEU PERFIL -->
+      <!-- 3. FEED DE NOTÍCIAS DIÁRIAS -->
+      <div id="sectionNews" class="panel hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h3 style="margin:0;">Feed de Notícias Diárias</h3>
+          <span id="newsDateLabel" class="muted"></span>
+        </div>
+        <p class="muted">Atualização diária automática com destaques do dia.</p>
+        <div id="dailyNewsFeed"></div>
+      </div>
+
+      <!-- 4. MEU PERFIL + ÁLBUM DE FOTOS E VÍDEOS -->
       <div id="sectionMyProfile" class="panel hidden">
         <h3 style="margin-top:0;">Meu Perfil</h3>
         <div class="user-card" style="max-width:250px; margin-bottom:12px;">
@@ -249,11 +350,12 @@
           <div class="card-info">
             <strong id="myPreviewName">Sem nome</strong>
             <div id="myPreviewCity" class="muted">Global</div>
+            <div class="muted" style="font-size:12px; margin-top:4px;">Palavra-chave: <code id="myPasskeyView"></code></div>
             <p id="myPreviewBio" class="muted" style="margin:6px 0 0;"></p>
           </div>
         </div>
 
-        <label>Nome</label>
+        <label>Nome Único</label>
         <input id="editName" type="text" />
 
         <label>Cidade / País</label>
@@ -274,9 +376,32 @@
 
         <button id="btnUpdateProfile" class="action">Atualizar Meu Perfil</button>
         <span id="editFeedback" class="muted" style="margin-left:10px;"></span>
+
+        <!-- ÁLBUM DE FOTOS E VÍDEOS -->
+        <div style="margin-top:20px; padding-top:14px; border-top:1px solid #283144;">
+          <h4 style="margin:0 0 6px;">Meu Álbum de Fotos e Vídeos</h4>
+          <p class="muted">Adicione fotos ou vídeos por link ou arquivo do aparelho.</p>
+
+          <label>Tipo de mídia</label>
+          <select id="albumMediaType">
+            <option value="image">Foto</option>
+            <option value="video">Vídeo</option>
+          </select>
+
+          <label>Link da foto/vídeo ou escolha arquivo</label>
+          <input id="albumMediaUrl" type="url" placeholder="https://..." />
+          <input id="albumMediaFile" type="file" accept="image/*,video/*" />
+
+          <label>Legenda (opcional)</label>
+          <input id="albumCaption" type="text" placeholder="Ex.: Dia especial ou gravação" />
+
+          <button id="btnAddAlbumMedia" type="button" class="blue" style="margin-top:10px; padding:10px 14px; border:0; border-radius:9px; font-weight:bold; cursor:pointer;">Adicionar ao Álbum</button>
+
+          <div id="myAlbumGrid" class="album-grid"></div>
+        </div>
       </div>
 
-      <!-- CHAMADA DE VÍDEO DIRETA (SEM DIGITAR ID MANUALMENTE) -->
+      <!-- CHAMADA DE VÍDEO DIRETA -->
       <div id="callPanel" class="panel hidden">
         <h3 style="margin-top:0;">Chamada de Vídeo</h3>
         <p id="callStatusText" class="muted">Conectando...</p>
@@ -293,7 +418,7 @@
         <button id="btnEndCall" class="red action">Desligar Chamada</button>
       </div>
 
-      <!-- MESSENGER INTEGRADO -->
+      <!-- MESSENGER -->
       <div id="messengerPanel" class="panel">
         <h3 style="margin-top:0;">Messenger</h3>
         <label>Conversar com:</label>
@@ -314,4 +439,5 @@
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script type="module" src="./js/app.js"></script>
 </body>
-</html>
+            </html>
+            
