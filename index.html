@@ -3,125 +3,309 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global Video Chat — Sem Conta Externa</title>
+  <title>FaceWave — Social, Live & Vídeo</title>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; background: #101218; color: #f3f4f6; margin: 0; padding: 16px; }
-    .container { max-width: 980px; margin: 0 auto; }
-    .panel { background: #1a1e29; padding: 16px; border-radius: 14px; margin-bottom: 16px; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .col { flex: 1 1 220px; }
-    label { display: block; font-size: 13px; color: #cbd5e1; margin-top: 6px; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f131a;
+      color: #f3f4f6;
+      margin: 0;
+      padding: 14px;
+    }
+    .app-wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      background: #1877f2;
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .brand { font-size: 20px; font-weight: bold; }
+    .panel {
+      background: #181d28;
+      border: 1px solid #283144;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: #181d28;
+      color: #cbd5e1;
+      border: 1px solid #2b354b;
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+    }
+    .tab-btn.active {
+      background: #1877f2;
+      color: #fff;
+      border-color: #1877f2;
+    }
+    .hidden { display: none !important; }
+    label { display: block; font-size: 13px; color: #cbd5e1; margin-top: 8px; }
     input, textarea, select {
-      width: 100%; padding: 9px 10px; border-radius: 8px;
-      border: 1px solid #2f374d; background: #101218; color: #fff; margin-top: 4px;
+      width: 100%;
+      padding: 10px;
+      border-radius: 9px;
+      border: 1px solid #303b52;
+      background: #0f131a;
+      color: #fff;
+      margin-top: 4px;
     }
-    button {
-      padding: 10px 14px; border: 0; border-radius: 8px; cursor: pointer;
-      font-weight: bold; background: #22c55e; color: #06120a; margin-top: 8px;
+    button.action {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 9px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      background: #22c55e;
+      color: #06130a;
     }
-    button.secondary { background: #334155; color: #fff; }
-    button.danger { background: #ef4444; color: #fff; }
-    .card { position: relative; max-width: 240px; background: #1a1e29; border-radius: 14px; overflow: hidden; padding-bottom: 12px; }
-    .photo-box { position: relative; width: 100%; height: 220px; }
-    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .badge {
-      position: absolute; top: 8px; left: 8px;
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: bold;
+    button.blue { background: #1877f2; color: #fff; }
+    button.gray { background: #334155; color: #fff; }
+    button.red { background: #ef4444; color: #fff; }
+    .feed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .user-card {
+      background: #0f131a;
+      border: 1px solid #283144;
+      border-radius: 14px;
+      overflow: hidden;
+      padding-bottom: 10px;
+    }
+    .photo-stage {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      background: #090c10;
+    }
+    .photo-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .status-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
       background: rgba(0, 0, 0, 0.78);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; }
     .online .dot { background: #22c55e; }
     .offline .dot { background: #9ca3af; }
-    .card-body { padding: 10px 12px 0; }
-    .muted { color: #9ca3af; font-size: 13px; }
-    .chat-box { height: 180px; overflow-y: auto; background: #101218; border-radius: 10px; padding: 10px; margin: 10px 0; border: 1px solid #2a3145; }
-    .msg { margin-bottom: 8px; font-size: 14px; }
-    .videos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-    video { width: 290px; max-width: 100%; border-radius: 12px; background: #000; }
-    code { background: #101218; padding: 3px 6px; border-radius: 6px; color: #86efac; }
+    .cam-call-btn {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: #1877f2;
+      color: #fff;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+    }
+    .cam-call-btn:disabled {
+      background: #475569;
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .card-info { padding: 10px; }
+    .card-btns { display: flex; gap: 6px; padding: 0 10px; }
+    .card-btns button { flex: 1; margin-top: 4px; padding: 8px; font-size: 12px; border-radius: 8px; border: 0; font-weight: bold; cursor: pointer; }
+    .muted { color: #94a3b8; font-size: 13px; }
+    video { width: 100%; max-height: 260px; border-radius: 12px; background: #000; }
+    .messenger-box {
+      height: 210px;
+      overflow-y: auto;
+      background: #0f131a;
+      border: 1px solid #283144;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    .msg-item { margin-bottom: 8px; font-size: 14px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h2>Global Connect — Perfil, Status Online/Offline, Chat e Vídeo</h2>
-
-    <!-- MEU PERFIL E STATUS NA IMAGEM -->
-    <div class="panel">
-      <h3>Configurações do Meu Perfil (Sem Cadastro)</h3>
-      <div class="row">
-        <div class="card">
-          <div class="photo-box">
-            <img id="previewImg" src="https://via.placeholder.com/300x360?text=Seu+Perfil" alt="Foto do perfil" />
-            <span id="previewBadge" class="badge online">
-              <span class="dot"></span><span id="previewStatusText">Online</span>
-            </span>
-          </div>
-          <div class="card-body">
-            <strong id="previewName">Visitante</strong>
-            <div id="previewCountry" class="muted">Global</div>
-            <p id="previewBio" class="muted" style="margin: 6px 0 0;"></p>
-          </div>
-        </div>
-
-        <div class="col">
-          <label>Nome</label>
-          <input id="inpName" type="text" placeholder="Seu nome" />
-
-          <label>País / Cidade</label>
-          <input id="inpCountry" type="text" placeholder="Ex.: Joinville, Brasil" />
-
-          <label>Link da foto (URL) ou escolha imagem do aparelho</label>
-          <input id="inpAvatar" type="url" placeholder="https://..." />
-          <input id="inpFile" type="file" accept="image/*" />
-
-          <label>Status na imagem</label>
-          <select id="inpStatus">
-            <option value="online">Online (Disponível)</option>
-            <option value="offline">Offline (Indisponível)</option>
-          </select>
-
-          <label>Bio</label>
-          <textarea id="inpBio" rows="2" placeholder="Ex.: Papo reto, música e chamadas de vídeo"></textarea>
-
-          <button id="btnSave">Salvar Perfil</button>
-          <p class="muted">Seu ID para receber chamadas e mensagens: <code id="myPeerId">gerando...</code></p>
-        </div>
-      </div>
+  <div class="app-wrap">
+    <div class="topbar">
+      <div class="brand">FaceWave</div>
+      <small id="topStatus">Carregando...</small>
     </div>
 
-    <!-- CONECTAR COM OUTRA PESSOA (CHAT + CHAMADA DE VÍDEO) -->
-    <div class="panel">
-      <h3>Conectar por ID (Mensagens & Vídeo Mundial)</h3>
-      <div class="row">
-        <div class="col">
-          <label>ID da pessoa que você quer chamar ou mandar mensagem</label>
-          <input id="remotePeerId" type="text" placeholder="Cole o ID da outra pessoa aqui" />
-        </div>
-      </div>
-      <button id="btnConnectChat" class="secondary">Conectar Chat</button>
-      <button id="btnCallVideo">Iniciar Chamada de Vídeo</button>
-      <button id="btnHangup" class="danger">Encerrar Vídeo</button>
+    <!-- CAIXA INICIAL DE CADASTRO RÁPIDO DO PERFIL -->
+    <div id="quickRegisterBox" class="panel">
+      <h3 style="margin-top:0;">Cadastrar Perfil no FaceWave</h3>
+      <p class="muted">Preencha seus dados para aparecer no perfil, enviar/receber amizades, usar o Messenger e ligar por vídeo.</p>
+      <label>Seu Nome</label>
+      <input id="regName" type="text" placeholder="Digite seu nome..." />
 
-      <div class="videos">
-        <div>
-          <div class="muted">Sua câmera</div>
-          <video id="localVideo" autoplay muted playsinline></video>
-        </div>
-        <div>
-          <div class="muted">Pessoa remota</div>
-          <video id="remoteVideo" autoplay playsinline></video>
-        </div>
+      <label>Cidade / País</label>
+      <input id="regCity" type="text" placeholder="Ex.: Joinville, Brasil" />
+
+      <label>Foto de perfil (URL ou arquivo do aparelho)</label>
+      <input id="regPhotoUrl" type="url" placeholder="https://..." />
+      <input id="regPhotoFile" type="file" accept="image/*" />
+
+      <label>Status sobre a imagem</label>
+      <select id="regStatus">
+        <option value="online">Online</option>
+        <option value="offline">Offline</option>
+      </select>
+
+      <label>Bio / Recado</label>
+      <textarea id="regBio" rows="2" placeholder="Ex.: Conversas, lives e chamadas de vídeo"></textarea>
+
+      <button id="btnCreateProfile" class="action">Salvar e Entrar</button>
+      <span id="regFeedback" class="muted" style="margin-left:10px;"></span>
+    </div>
+
+    <!-- QUADRO COM OS 3 ÍCONES DE NAVEGAÇÃO -->
+    <div id="mainApp" class="hidden">
+      <div class="nav-tabs">
+        <button id="tabUsers" class="tab-btn active" type="button">
+          <span>👥</span>
+          <span>Perfil de Usuários</span>
+        </button>
+        <button id="tabLive" class="tab-btn" type="button">
+          <span>📹</span>
+          <span>Iniciar Live</span>
+        </button>
+        <button id="tabMyProfile" class="tab-btn" type="button">
+          <span>🙋</span>
+          <span>Meu Perfil</span>
+        </button>
       </div>
 
-      <div id="chatBox" class="chat-box"></div>
-      <div class="row">
-        <div class="col">
-          <input id="chatInput" type="text" placeholder="Digite sua mensagem..." />
+      <!-- SEÇÃO 1: PERFIL DE USUÁRIOS + SOLICITAÇÃO DE AMIZADE + BOTÃO DE CÂMERA NA FOTO -->
+      <div id="sectionUsers" class="panel">
+        <h3 style="margin-top:0;">Perfil de Usuários</h3>
+        <p class="muted">Toque no ícone de câmera sobre a foto de quem está Online para ligar direto, ou envie solicitação de amizade.</p>
+
+        <div style="margin-bottom:12px;">
+          <strong>Solicitações de Amizade Recebidas:</strong>
+          <div id="friendRequestsList" class="muted" style="margin-top:6px;">Nenhuma solicitação pendente.</div>
         </div>
+
+        <div id="usersFeed" class="feed-grid"></div>
+      </div>
+
+      <!-- SEÇÃO 2: INICIAR LIVE -->
+      <div id="sectionLive" class="panel hidden">
+        <h3 style="margin-top:0;">Iniciar Live</h3>
+        <p class="muted">Abra sua câmera e microfone para iniciar uma transmissão ao vivo.</p>
+        <video id="liveVideo" autoplay muted playsinline></video>
         <div>
-          <button id="btnSendMsg">Enviar</button>
+          <button id="btnStartLive" class="action">Começar Live</button>
+          <button id="btnStopLive" class="red action">Encerrar Live</button>
+        </div>
+        <p id="liveInfo" class="muted">Live desligada.</p>
+      </div>
+
+      <!-- SEÇÃO 3: MEU PERFIL -->
+      <div id="sectionMyProfile" class="panel hidden">
+        <h3 style="margin-top:0;">Meu Perfil</h3>
+        <div class="user-card" style="max-width:250px; margin-bottom:12px;">
+          <div class="photo-stage">
+            <img id="myPreviewImg" src="https://via.placeholder.com/300x360?text=Perfil" alt="Meu perfil" />
+            <span id="myPreviewBadge" class="status-tag online">
+              <span class="dot"></span><span id="myPreviewStatusLabel">Online</span>
+            </span>
+          </div>
+          <div class="card-info">
+            <strong id="myPreviewName">Sem nome</strong>
+            <div id="myPreviewCity" class="muted">Global</div>
+            <p id="myPreviewBio" class="muted" style="margin:6px 0 0;"></p>
+          </div>
+        </div>
+
+        <label>Nome</label>
+        <input id="editName" type="text" />
+
+        <label>Cidade / País</label>
+        <input id="editCity" type="text" />
+
+        <label>URL da foto ou escolher arquivo</label>
+        <input id="editPhotoUrl" type="url" placeholder="https://..." />
+        <input id="editPhotoFile" type="file" accept="image/*" />
+
+        <label>Status sobre a imagem</label>
+        <select id="editStatus">
+          <option value="online">Online</option>
+          <option value="offline">Offline</option>
+        </select>
+
+        <label>Bio</label>
+        <textarea id="editBio" rows="2"></textarea>
+
+        <button id="btnUpdateProfile" class="action">Atualizar Meu Perfil</button>
+        <span id="editFeedback" class="muted" style="margin-left:10px;"></span>
+      </div>
+
+      <!-- CHAMADA DE VÍDEO DIRETA (SEM DIGITAR ID MANUALMENTE) -->
+      <div id="callPanel" class="panel hidden">
+        <h3 style="margin-top:0;">Chamada de Vídeo</h3>
+        <p id="callStatusText" class="muted">Conectando...</p>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+          <div>
+            <div class="muted">Você</div>
+            <video id="callLocalVideo" autoplay muted playsinline></video>
+          </div>
+          <div>
+            <div class="muted">Contato</div>
+            <video id="callRemoteVideo" autoplay playsinline></video>
+          </div>
+        </div>
+        <button id="btnEndCall" class="red action">Desligar Chamada</button>
+      </div>
+
+      <!-- MESSENGER INTEGRADO -->
+      <div id="messengerPanel" class="panel">
+        <h3 style="margin-top:0;">Messenger</h3>
+        <label>Conversar com:</label>
+        <select id="messengerTarget">
+          <option value="">Selecione um amigo ou usuário online...</option>
+        </select>
+
+        <div id="messengerMessages" class="messenger-box"></div>
+
+        <div style="display:flex; gap:8px;">
+          <input id="messengerInput" type="text" placeholder="Escreva uma mensagem no Messenger..." style="margin-top:0;" />
+          <button id="btnSendMessenger" class="blue" style="margin-top:0; border:0; border-radius:9px; padding:0 16px; font-weight:bold; cursor:pointer;">Enviar</button>
         </div>
       </div>
     </div>
@@ -130,5 +314,4 @@
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script type="module" src="./js/app.js"></script>
 </body>
-  </html>
-  
+</html>
