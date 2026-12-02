@@ -1,13 +1,13 @@
-const STORAGE_ACCOUNTS = "facewave_accounts_v2";
-const STORAGE_ACTIVE_NAME = "facewave_active_name_v2";
-const STORAGE_FRIENDS = "facewave_friends_v2";
-const STORAGE_REQUESTS = "facewave_requests_v2";
-const STORAGE_CHATS = "facewave_chats_v2";
-const LOBBY_PEER_ID = "facewave-lobby-hub-v2";
+const STORAGE_ACCOUNTS = "facewave_accounts_v3";
+const STORAGE_ACTIVE_NAME = "facewave_active_name_v3";
+const STORAGE_FRIENDS = "facewave_friends_v3";
+const STORAGE_REQUESTS = "facewave_requests_v3";
+const STORAGE_CHATS = "facewave_chats_v3";
+const LOBBY_PEER_ID = "facewave-lobby-hub-v3";
 
 const DEFAULT_AVATAR = "https://via.placeholder.com/300x360?text=Perfil";
 
-let accounts = JSON.parse(localStorage.getItem(STORAGE_ACCOUNTS) || "{}"); // nomeLower -> conta
+let accounts = JSON.parse(localStorage.getItem(STORAGE_ACCOUNTS) || "{}");
 let activeNameLower = localStorage.getItem(STORAGE_ACTIVE_NAME) || "";
 let me = activeNameLower && accounts[activeNameLower] ? accounts[activeNameLower] : null;
 
@@ -17,14 +17,26 @@ let chats = JSON.parse(localStorage.getItem(STORAGE_CHATS) || "{}");
 
 let peer = null;
 let lobbyConn = null;
-let discoveredUsers = {}; // peerId -> perfil
-let peerDataConns = {}; // peerId -> DataConnection
-let liveViewersMap = {}; // viewerPeerId -> { peerId, name }
+let discoveredUsers = {};
+let peerDataConns = {};
+let liveViewersMap = {};
 let isLiveBroadcasting = false;
 let activeCall = null;
 let callStream = null;
 let liveStream = null;
 let pendingAlbumDataUrl = "";
+
+function setTopStatus(text) {
+  const el = document.getElementById("topStatus");
+  if (el) el.textContent = text;
+}
+
+function generateRandomPasskey() {
+  const words = ["SOL", "LUA", "VELOZ", "ONDA", "RAIO", "ESTRELA", "ROTA", "NOVA"];
+  const w = words[Math.floor(Math.random() * words.length)];
+  const num = Math.floor(1000 + Math.random() * 9000);
+  return `${w}-${num}`;
+}
 
 function persistAll() {
   if (me && me.name) {
@@ -46,13 +58,6 @@ function esc(v = "") {
     .replaceAll('"', "&quot;");
 }
 
-function generateRandomPasskey() {
-  const words = ["SOL", "LUA", "VELOZ", "ONDA", "RAIO", "ESTRELA", "ROTA", "NOVA"];
-  const w = words[Math.floor(Math.random() * words.length)];
-  const num = Math.floor(1000 + Math.random() * 9000);
-  return `${w}-${num}`;
-}
-
 function isNameTaken(candidateName, ignoreCurrentName = "") {
   const clean = candidateName.trim().toLowerCase();
   const ignore = ignoreCurrentName.trim().toLowerCase();
@@ -71,6 +76,23 @@ function readMediaFile(inputEl, onDone) {
   reader.readAsDataURL(file);
 }
 
+// Inicialização imediata do campo de palavra-chave e status superior
+const regPasskeyInput = document.getElementById("regPasskey");
+regPasskeyInput.readOnly = false;
+regPasskeyInput.disabled = false;
+if (!regPasskeyInput.value.trim()) {
+  regPasskeyInput.value = generateRandomPasskey();
+}
+
+setTopStatus(
+  me ? `${me.name} • ${me.status === "online" ? "Online" : "Offline"}` : "Pronto para cadastrar"
+);
+
+document.getElementById("btnGenPasskey").addEventListener("click", () => {
+  regPasskeyInput.value = generateRandomPasskey();
+  regPasskeyInput.focus();
+});
+
 // Alternar entre Cadastro e Login
 document.getElementById("modeRegisterTab").addEventListener("click", () => {
   document.getElementById("registerForm").classList.remove("hidden");
@@ -86,22 +108,16 @@ document.getElementById("modeLoginTab").addEventListener("click", () => {
   document.getElementById("modeRegisterTab").className = "gray";
 });
 
-const regPasskeyEl = document.getElementById("regPasskey");
-regPasskeyEl.value = generateRandomPasskey();
-document.getElementById("btnGenPasskey").addEventListener("click", () => {
-  regPasskeyEl.value = generateRandomPasskey();
-});
-
 document.getElementById("regPhotoFile").addEventListener("change", (e) => {
   readMediaFile(e.target, (dataUrl) => {
     document.getElementById("regPhotoUrl").value = dataUrl;
   });
 });
 
-// Novo Cadastro com verificação de nome único + palavra-chave
+// Novo Cadastro
 document.getElementById("btnCreateProfile").addEventListener("click", () => {
   const nameVal = document.getElementById("regName").value.trim();
-  const passkeyVal = document.getElementById("regPasskey").value.trim();
+  const passkeyVal = regPasskeyInput.value.trim();
 
   if (!nameVal) {
     document.getElementById("regFeedback").textContent = "Digite seu nome.";
@@ -113,7 +129,7 @@ document.getElementById("btnCreateProfile").addEventListener("click", () => {
   }
 
   me = {
-    id: crypto.randomUUID(),
+    id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
     peerId: null,
     name: nameVal,
     passkey: passkeyVal || generateRandomPasskey(),
@@ -144,7 +160,7 @@ document.getElementById("btnDoLogin").addEventListener("click", () => {
   enterMainApp();
 });
 
-// Desativar / Sair da sessão atual (permite logar de novo com nome + palavra-chave)
+// Desativar / Sair da sessão atual
 document.getElementById("btnDeactivateAccount").addEventListener("click", () => {
   if (!me) return;
   me.status = "offline";
@@ -155,8 +171,8 @@ document.getElementById("btnDeactivateAccount").addEventListener("click", () => 
   document.getElementById("mainApp").classList.add("hidden");
   document.getElementById("btnDeactivateAccount").classList.add("hidden");
   document.getElementById("authGateBox").classList.remove("hidden");
-  document.getElementById("topStatus").textContent = "Desconectado";
-  regPasskeyEl.value = generateRandomPasskey();
+  setTopStatus("Pronto para cadastrar");
+  regPasskeyInput.value = generateRandomPasskey();
 });
 
 function enterMainApp() {
@@ -181,7 +197,7 @@ function syncProfileInputs() {
 
 function renderMyProfilePreview() {
   if (!me) return;
-  const isOnline = me.status === "online" && peer && !peer.disconnected;
+  const isOnline = me.status === "online" && (!peer || !peer.disconnected);
   document.getElementById("myPreviewImg").src = me.photo || DEFAULT_AVATAR;
   document.getElementById("myPreviewName").textContent = me.name;
   document.getElementById("myPreviewCity").textContent = me.city;
@@ -191,7 +207,7 @@ function renderMyProfilePreview() {
   badge.classList.toggle("online", isOnline);
   badge.classList.toggle("offline", !isOnline);
   document.getElementById("myPreviewStatusLabel").textContent = isOnline ? "Online" : "Offline";
-  document.getElementById("topStatus").textContent = `${me.name} • ${isOnline ? "Online" : "Offline"}`;
+  setTopStatus(`${me.name} • ${isOnline ? "Online" : "Offline"}`);
 }
 
 document.getElementById("editPhotoFile").addEventListener("change", (e) => {
@@ -231,7 +247,7 @@ document.getElementById("btnUpdateProfile").addEventListener("click", () => {
   document.getElementById("editFeedback").textContent = "Perfil atualizado!";
 });
 
-// Álbum de Fotos e Vídeos no Meu Perfil
+// Álbum de Fotos e Vídeos
 document.getElementById("albumMediaFile").addEventListener("change", (e) => {
   readMediaFile(e.target, (dataUrl, mimeType) => {
     pendingAlbumDataUrl = dataUrl;
@@ -252,7 +268,7 @@ document.getElementById("btnAddAlbumMedia").addEventListener("click", () => {
   if (!src) return;
 
   me.album = me.album || [];
-  me.album.unshift({ id: crypto.randomUUID(), type, src, caption });
+  me.album.unshift({ id: String(Date.now()), type, src, caption });
   pendingAlbumDataUrl = "";
   document.getElementById("albumMediaUrl").value = "";
   document.getElementById("albumMediaFile").value = "";
@@ -297,17 +313,17 @@ tabs.forEach(({ btn, sec }) => {
   });
 });
 
-// Feed de notícias com atualização diária automática baseada na data atual
+// Feed de notícias diárias
 function renderDailyNews() {
   const now = new Date();
-  const dateStr = now.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+  const dateStr = now.toLocaleDateString("pt-PT", { day: "2-digit", month: "2-digit", year: "numeric" });
   document.getElementById("newsDateLabel").textContent = `Atualizado em ${dateStr}`;
 
   const baseTopics = [
     { title: "Conexões globais em tempo real", body: "Perfis online aparecem com selo verde e chamada de vídeo direta pela foto." },
-    { title: "Comunidade e chamadas sem paywall", body: "Converse no Messenger, envie solicitações de amizade e faça lives abertas." },
-    { title: "Dica do dia para sua transmissão", body: "Use boa iluminação frontal e teste o microfone antes de iniciar sua live." },
-    { title: "Segurança da sua conta local", body: "Guarde sua palavra-chave gerada no cadastro para acessar novamente quando quiser." }
+    { title: "Comunidade e chamadas sem cobrança", body: "Converse no Messenger, envie pedidos de amizade e faça lives abertas." },
+    { title: "Dica do dia para sua transmissão", body: "Use boa iluminação frontal e teste o microfone antes de iniciar a live." },
+    { title: "Acesso com palavra-chave", body: "Guarde a sua palavra-chave para entrar novamente quando desativar ou sair." }
   ];
 
   const daySeed = now.getFullYear() * 1000 + Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
@@ -323,7 +339,7 @@ function renderDailyNews() {
 
 // Rede PeerJS
 function initPeerNetwork() {
-  if (peer) return;
+  if (peer || typeof Peer === "undefined") return;
   peer = new Peer();
 
   peer.on("open", (id) => {
@@ -332,6 +348,10 @@ function initPeerNetwork() {
     persistAll();
     renderMyProfilePreview();
     connectToLobby();
+  });
+
+  peer.on("error", () => {
+    renderMyProfilePreview();
   });
 
   peer.on("connection", (conn) => {
@@ -349,7 +369,7 @@ function initPeerNetwork() {
         document.getElementById("callRemoteVideo").srcObject = remoteStream;
       });
     } catch (err) {
-      alert("Erro ao acessar câmera/microfone: " + err.message);
+      alert("Erro ao aceder à câmara/microfone: " + err.message);
     }
   });
 }
@@ -424,7 +444,7 @@ function bindDataConnection(conn, onReady) {
       discoveredUsers[data.user.peerId] = data.user;
       renderAll();
     } else if (data.type === "live_join" && data.viewerPeerId) {
-      liveViewersMap[data.viewerPeerId] = { peerId: data.viewerPeerId, name: data.viewerName || "Espectador" };
+      liveViewersMap[data.viewerPeerId] = { peerId: data.viewerPeerId, name: data.viewerName || "Espetador" };
       renderLiveViewers();
     } else if (data.type === "live_leave" && data.viewerPeerId) {
       delete liveViewersMap[data.viewerPeerId];
@@ -453,7 +473,7 @@ function bindDataConnection(conn, onReady) {
   });
 }
 
-// Live: contador total + lista com limite de exibição
+// Live
 document.getElementById("btnStartLive").addEventListener("click", async () => {
   try {
     liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
@@ -463,9 +483,9 @@ document.getElementById("btnStartLive").addEventListener("click", async () => {
       liveViewersMap[me.peerId] = { peerId: me.peerId, name: `${me.name} (Host)` };
     }
     renderLiveViewers();
-    document.getElementById("liveInfo").textContent = "Você está ao vivo agora!";
+    document.getElementById("liveInfo").textContent = "Está ao vivo agora!";
   } catch (err) {
-    document.getElementById("liveInfo").textContent = "Erro ao abrir câmera: " + err.message;
+    document.getElementById("liveInfo").textContent = "Erro ao abrir câmara: " + err.message;
   }
 });
 
@@ -485,7 +505,6 @@ document.getElementById("viewerLimitSelect").addEventListener("change", renderLi
 
 function renderLiveViewers() {
   const viewers = Object.values(liveViewersMap);
-  // Mantém SEMPRE o número real de pessoas assistindo
   document.getElementById("viewerCountNumber").textContent = String(viewers.length);
 
   const limitVal = document.getElementById("viewerLimitSelect").value;
@@ -493,7 +512,7 @@ function renderLiveViewers() {
 
   const ul = document.getElementById("liveViewersList");
   if (!visibleViewers.length) {
-    ul.innerHTML = `<li class="muted">${isLiveBroadcasting ? "Aguardando espectadores entrarem..." : "Nenhum espectador no momento."}</li>`;
+    ul.innerHTML = `<li class="muted">${isLiveBroadcasting ? "A aguardar espetadores..." : "Sem espetadores no momento."}</li>`;
     return;
   }
   ul.innerHTML = visibleViewers.map((v) => `<li class="viewer-pill">👤 ${esc(v.name)}</li>`).join("");
@@ -503,12 +522,12 @@ function renderLiveViewers() {
 function renderFriendRequests() {
   const box = document.getElementById("friendRequestsList");
   if (!requests.length) {
-    box.textContent = "Nenhuma solicitação pendente.";
+    box.textContent = "Nenhum pedido pendente.";
     return;
   }
   box.innerHTML = requests.map((req) => `
     <div style="margin-bottom:6px;">
-      <strong>${esc(req.name)}</strong> (${esc(req.city)}) quer adicionar você.
+      <strong>${esc(req.name)}</strong> (${esc(req.city)}) quer adicioná-lo(a).
       <button type="button" class="action" style="margin:0 4px; padding:5px 10px;" onclick="acceptFriend('${esc(req.peerId)}')">Aceitar</button>
     </div>
   `).join("");
@@ -533,7 +552,7 @@ window.sendFriendRequest = (targetPeerId) => {
   if (!target) return;
   getOrConnectPeer(targetPeerId, (conn) => {
     conn.send({ type: "friend_request", from: publicProfilePayload() });
-    alert("Solicitação de amizade enviada para " + target.name + "!");
+    alert("Pedido de amizade enviado para " + target.name + "!");
   });
 };
 
@@ -542,8 +561,170 @@ window.directVideoCall = async (targetPeerId) => {
   if (!peer || !targetPeerId) return;
   try {
     callStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-    showCallPanel("Ligando para " + (target?.name || "usuário") + "...");
+    showCallPanel("A ligar para " + (target?.name || "utilizador") + "...");
     document.getElementById("callLocalVideo").srcObject = callStream;
     const call = peer.call(targetPeerId, callStream, { metadata: { name: me.name } });
     activeCall = call;
-    call.on
+    call.on("stream", (remoteStream) => {
+      document.getElementById("callRemoteVideo").srcObject = remoteStream;
+      document.getElementById("callStatusText").textContent = "Em chamada com " + (target?.name || "utilizador");
+    });
+  } catch (err) {
+    alert("Erro ao iniciar chamada de vídeo: " + err.message);
+  }
+};
+
+window.openMessengerWith = (targetPeerId) => {
+  const select = document.getElementById("messengerTarget");
+  select.value = targetPeerId;
+  renderMessengerThread(targetPeerId);
+  document.getElementById("messengerPanel").scrollIntoView({ behavior: "smooth" });
+};
+
+function renderUsersFeed() {
+  const feed = document.getElementById("usersFeed");
+  const list = Object.values(discoveredUsers);
+
+  if (!list.length) {
+    feed.innerHTML = `<p class="muted">Nenhum outro utilizador ligado agora. Abra o link noutro dispositivo ou separador para testar.</p>`;
+    return;
+  }
+
+  feed.innerHTML = list.map((u) => {
+    const isOnline = u.status === "online";
+    const isFriend = friends.some((f) => f.peerId === u.peerId);
+    return `
+      <div class="user-card">
+        <div class="photo-stage">
+          <img src="${esc(u.photo || DEFAULT_AVATAR)}" alt="${esc(u.name)}" />
+          <span class="status-tag ${isOnline ? "online" : "offline"}">
+            <span class="dot"></span>${isOnline ? "Online" : "Offline"}
+          </span>
+          <button
+            type="button"
+            class="cam-call-btn"
+            title="Ligar por vídeo"
+            ${!isOnline ? "disabled" : ""}
+            onclick="directVideoCall('${esc(u.peerId)}')"
+          >📷</button>
+        </div>
+        <div class="card-info">
+          <strong>${esc(u.name)}</strong>
+          <div class="muted">${esc(u.city || "Global")}</div>
+          <p class="muted" style="margin:5px 0 0;">${esc(u.bio || "")}</p>
+        </div>
+        <div class="card-btns">
+          <button
+            type="button"
+            class="${isFriend ? "gray" : "blue"}"
+            onclick="sendFriendRequest('${esc(u.peerId)}')"
+          >${isFriend ? "Amigos" : "Adicionar"}</button>
+          <button
+            type="button"
+            class="gray"
+            onclick="openMessengerWith('${esc(u.peerId)}')"
+          >Messenger</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function showCallPanel(statusLabel) {
+  document.getElementById("callPanel").classList.remove("hidden");
+  document.getElementById("callStatusText").textContent = statusLabel;
+}
+
+document.getElementById("btnEndCall").addEventListener("click", () => {
+  if (activeCall) activeCall.close();
+  if (callStream) {
+    callStream.getTracks().forEach((t) => t.stop());
+    callStream = null;
+  }
+  document.getElementById("callLocalVideo").srcObject = null;
+  document.getElementById("callRemoteVideo").srcObject = null;
+  document.getElementById("callPanel").classList.add("hidden");
+});
+
+function renderMessengerSelect() {
+  const select = document.getElementById("messengerTarget");
+  const currentVal = select.value;
+  const combined = [...friends, ...Object.values(discoveredUsers)];
+  const uniqueMap = new Map();
+  combined.forEach((u) => {
+    if (u?.peerId && u.peerId !== me?.peerId) uniqueMap.set(u.peerId, u);
+  });
+
+  select.innerHTML = `<option value="">Selecione um contacto...</option>` +
+    Array.from(uniqueMap.values()).map((u) =>
+      `<option value="${esc(u.peerId)}">${esc(u.name)} (${u.status === "online" ? "Online" : "Offline"})</option>`
+    ).join("");
+
+  if (currentVal && uniqueMap.has(currentVal)) {
+    select.value = currentVal;
+  }
+}
+
+function renderMessengerThread(targetPeerId) {
+  const box = document.getElementById("messengerMessages");
+  const list = chats[targetPeerId] || [];
+  if (!list.length) {
+    box.innerHTML = `<div class="muted">Sem mensagens ainda. Comece a conversa!</div>`;
+    return;
+  }
+  box.innerHTML = list.map((m) =>
+    `<div class="msg-item"><strong>${esc(m.sender)}:</strong> ${esc(m.text)}</div>`
+  ).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+document.getElementById("messengerTarget").addEventListener("change", (e) => {
+  renderMessengerThread(e.target.value);
+});
+
+document.getElementById("btnSendMessenger").addEventListener("click", sendMessengerMessage);
+document.getElementById("messengerInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") sendMessengerMessage();
+});
+
+function sendMessengerMessage() {
+  const targetPeerId = document.getElementById("messengerTarget").value;
+  const input = document.getElementById("messengerInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  if (!targetPeerId) {
+    alert("Escolha alguém no Messenger primeiro.");
+    return;
+  }
+
+  chats[targetPeerId] = chats[targetPeerId] || [];
+  chats[targetPeerId].push({ sender: me.name, text });
+  persistAll();
+  renderMessengerThread(targetPeerId);
+
+  getOrConnectPeer(targetPeerId, (conn) => {
+    conn.send({
+      type: "chat_msg",
+      fromPeerId: me.peerId,
+      fromName: me.name,
+      text
+    });
+  });
+
+  input.value = "";
+}
+
+function renderAll() {
+  renderMyProfilePreview();
+  renderAlbum();
+  renderFriendRequests();
+  renderUsersFeed();
+  renderLiveViewers();
+  renderMessengerSelect();
+}
+
+if (me) {
+  enterMainApp();
+}
+
