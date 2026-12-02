@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -73,7 +73,7 @@
       margin-top: 4px;
     }
     .key-row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
-    .key-row input { margin-top: 0; }
+    .key-row input { margin-top: 0; flex: 1; }
     button.action {
       padding: 10px 14px;
       border: 0;
@@ -194,6 +194,7 @@
       border: 1px solid #283144; border-radius: 10px; padding: 10px; margin: 10px 0;
     }
     .msg-item { margin-bottom: 8px; font-size: 14px; }
+    code { background: #0f131a; padding: 2px 6px; border-radius: 6px; color: #86efac; }
   </style>
 </head>
 <body>
@@ -201,29 +202,29 @@
     <div class="topbar">
       <div class="brand">FaceWave</div>
       <div style="display:flex; align-items:center; gap:8px;">
-        <small id="topStatus">Carregando...</small>
-        <button id="btnDeactivateAccount" class="gray hidden" style="margin:0; padding:6px 10px; border:0; border-radius:8px; cursor:pointer; font-size:12px; font-weight:bold;">Desativar / Sair</button>
+        <small id="topStatus">Pronto para cadastrar</small>
+        <button id="btnDeactivateAccount" class="gray hidden" type="button" style="margin:0; padding:6px 10px; border:0; border-radius:8px; cursor:pointer; font-size:12px; font-weight:bold;">Desativar / Sair</button>
       </div>
     </div>
 
     <!-- TELA DE CADASTRO ÚNICO OU LOGIN POR PALAVRA-CHAVE -->
     <div id="authGateBox" class="panel">
       <div style="display:flex; gap:8px; margin-bottom:10px;">
-        <button id="modeRegisterTab" class="blue" style="margin:0; padding:8px 12px; border:0; border-radius:8px; font-weight:bold; cursor:pointer;">Novo Cadastro</button>
-        <button id="modeLoginTab" class="gray" style="margin:0; padding:8px 12px; border:0; border-radius:8px; font-weight:bold; cursor:pointer;">Já Sou Cadastrado (Login)</button>
+        <button id="modeRegisterTab" class="blue" type="button" style="margin:0; padding:8px 12px; border:0; border-radius:8px; font-weight:bold; cursor:pointer;">Novo Cadastro</button>
+        <button id="modeLoginTab" class="gray" type="button" style="margin:0; padding:8px 12px; border:0; border-radius:8px; font-weight:bold; cursor:pointer;">Já Sou Cadastrado (Login)</button>
       </div>
 
-      <!-- NOVO CADASTRO (NOME ÚNICO + PALAVRA-CHAVE ALEATÓRIA) -->
+      <!-- NOVO CADASTRO (NOME ÚNICO + PALAVRA-CHAVE ALEATÓRIA EDITÁVEL) -->
       <div id="registerForm">
         <h3 style="margin-top:0;">Criar Perfil Único no FaceWave</h3>
-        <p class="muted">Nomes iguais não são permitidos. Guarde sua palavra-chave aleatória para entrar novamente caso desative/saia.</p>
+        <p class="muted">Nomes iguais não são permitidos. Guarde sua palavra-chave aleatória para entrar novamente caso desative ou saia.</p>
 
         <label>Seu Nome Único</label>
-        <input id="regName" type="text" placeholder="Ex.: Jean Carlos" />
+        <input id="regName" type="text" placeholder="Ex.: Jean Carlos" autocomplete="off" />
 
-        <label>Palavra-chave aleatória de acesso</label>
+        <label>Palavra-chave aleatória de acesso (pode editar ou gerar nova)</label>
         <div class="key-row">
-          <input id="regPasskey" type="text" readonly />
+          <input id="regPasskey" type="text" placeholder="Ex.: SOL-4821" autocomplete="off" />
           <button id="btnGenPasskey" type="button" class="gray" style="margin:0; padding:10px 12px; border:0; border-radius:9px; font-weight:bold; cursor:pointer;">Gerar Nova</button>
         </div>
 
@@ -243,7 +244,7 @@
         <label>Bio / Recado</label>
         <textarea id="regBio" rows="2" placeholder="Ex.: Conversas, lives e chamadas de vídeo"></textarea>
 
-        <button id="btnCreateProfile" class="action">Cadastrar e Entrar</button>
+        <button id="btnCreateProfile" class="action" type="button">Cadastrar e Entrar</button>
         <p id="regFeedback" class="muted"></p>
       </div>
 
@@ -251,19 +252,18 @@
       <div id="loginForm" class="hidden">
         <h3 style="margin-top:0;">Entrar com Conta Cadastrada</h3>
         <label>Nome do Perfil</label>
-        <input id="loginName" type="text" placeholder="Digite seu nome cadastrado" />
+        <input id="loginName" type="text" placeholder="Digite seu nome cadastrado" autocomplete="off" />
 
         <label>Palavra-chave</label>
-        <input id="loginPasskey" type="text" placeholder="Digite sua palavra-chave" />
+        <input id="loginPasskey" type="text" placeholder="Digite sua palavra-chave" autocomplete="off" />
 
-        <button id="btnDoLogin" class="action">Entrar</button>
+        <button id="btnDoLogin" class="action" type="button">Entrar</button>
         <p id="loginFeedback" class="muted"></p>
       </div>
     </div>
 
     <!-- APP PRINCIPAL -->
     <div id="mainApp" class="hidden">
-      <!-- 4 ABAS: USUÁRIOS, LIVE, NOTÍCIAS, MEU PERFIL -->
       <div class="nav-tabs">
         <button id="tabUsers" class="tab-btn active" type="button">
           <span>👥</span>
@@ -305,8 +305,8 @@
 
         <video id="liveVideo" autoplay muted playsinline></video>
         <div>
-          <button id="btnStartLive" class="action">Começar Live</button>
-          <button id="btnStopLive" class="red action">Encerrar Live</button>
+          <button id="btnStartLive" class="action" type="button">Começar Live</button>
+          <button id="btnStopLive" class="red action" type="button">Encerrar Live</button>
         </div>
         <p id="liveInfo" class="muted">Live desligada.</p>
 
@@ -374,7 +374,7 @@
         <label>Bio</label>
         <textarea id="editBio" rows="2"></textarea>
 
-        <button id="btnUpdateProfile" class="action">Atualizar Meu Perfil</button>
+        <button id="btnUpdateProfile" class="action" type="button">Atualizar Meu Perfil</button>
         <span id="editFeedback" class="muted" style="margin-left:10px;"></span>
 
         <!-- ÁLBUM DE FOTOS E VÍDEOS -->
@@ -415,7 +415,7 @@
             <video id="callRemoteVideo" autoplay playsinline></video>
           </div>
         </div>
-        <button id="btnEndCall" class="red action">Desligar Chamada</button>
+        <button id="btnEndCall" class="red action" type="button">Desligar Chamada</button>
       </div>
 
       <!-- MESSENGER -->
@@ -430,14 +430,14 @@
 
         <div style="display:flex; gap:8px;">
           <input id="messengerInput" type="text" placeholder="Escreva uma mensagem no Messenger..." style="margin-top:0;" />
-          <button id="btnSendMessenger" class="blue" style="margin-top:0; border:0; border-radius:9px; padding:0 16px; font-weight:bold; cursor:pointer;">Enviar</button>
+          <button id="btnSendMessenger" class="blue" type="button" style="margin-top:0; border:0; border-radius:9px; padding:0 16px; font-weight:bold; cursor:pointer;">Enviar</button>
         </div>
       </div>
     </div>
   </div>
 
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script type="module" src="./js/app.js"></script>
+  <script src="./js/app.js?v=4"></script>
 </body>
-            </html>
-            
+  </html>
+        
