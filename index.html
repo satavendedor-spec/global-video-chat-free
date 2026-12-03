@@ -25,7 +25,7 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .brand { font-size: 20px; font-weight: bold; letter-spacing: 0.3px; }
+    .brand { font-size: 20px; font-weight: bold; }
     .sub-filters {
       display: flex;
       gap: 14px;
@@ -45,18 +45,12 @@
       white-space: nowrap;
       position: relative;
     }
-    .filter-pill.active {
-      color: #fff;
-    }
+    .filter-pill.active { color: #fff; }
     .filter-pill.active::after {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -4px;
-      height: 3px;
-      border-radius: 99px;
-      background: #1877f2;
+      left: 0; right: 0; bottom: -4px;
+      height: 3px; border-radius: 99px; background: #1877f2;
     }
     .panel {
       background: #161b26;
@@ -92,7 +86,6 @@
     button.gray { background: #2c364b; color: #fff; }
     button.red { background: #ef4444; color: #fff; }
 
-    /* GRADE DE 2 COLUNAS ESTILO BIGO LIVE / VITRINE */
     .showcase-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -125,141 +118,74 @@
     }
     .status-tag {
       position: absolute;
-      top: 7px;
-      left: 7px;
+      top: 7px; left: 7px;
       background: rgba(0, 0, 0, 0.72);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: bold;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      padding: 3px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: bold;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; }
     .online .dot { background: #22c55e; }
     .offline .dot { background: #9ca3af; }
     .view-pill {
       position: absolute;
-      top: 7px;
-      right: 7px;
+      top: 7px; right: 7px;
       background: rgba(0, 0, 0, 0.65);
-      padding: 3px 7px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: bold;
-      color: #fff;
+      padding: 3px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: bold; color: #fff;
     }
     .overlay-bottom {
       position: absolute;
-      left: 8px;
-      right: 46px;
-      bottom: 8px;
-      z-index: 2;
+      left: 8px; right: 46px; bottom: 8px; z-index: 2;
     }
     .city-chip {
       display: inline-block;
       background: rgba(24, 119, 242, 0.85);
-      color: #fff;
-      font-size: 10px;
-      font-weight: bold;
-      padding: 2px 6px;
-      border-radius: 6px;
-      margin-bottom: 3px;
+      color: #fff; font-size: 10px; font-weight: bold;
+      padding: 2px 6px; border-radius: 6px; margin-bottom: 3px;
     }
     .card-title-overlay {
-      font-size: 13px;
-      font-weight: bold;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 13px; font-weight: bold; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .card-sub-overlay {
-      font-size: 11px;
-      color: #e2e8f0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 11px; color: #e2e8f0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .cam-call-btn {
       position: absolute;
-      right: 7px;
-      bottom: 7px;
-      z-index: 3;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      background: #1877f2;
-      color: #fff;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      right: 7px; bottom: 7px; z-index: 3;
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 2px solid #fff; background: #1877f2; color: #fff;
+      font-size: 15px; display: flex; align-items: center; justify-content: center;
       cursor: pointer;
     }
-    .cam-call-btn:disabled {
-      background: #475569;
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    .cam-call-btn:disabled { background: #475569; opacity: 0.6; cursor: not-allowed; }
     .card-footer-actions {
-      display: flex;
-      gap: 4px;
-      padding: 6px;
-      background: #131824;
+      display: flex; gap: 4px; padding: 6px; background: #131824;
     }
     .card-footer-actions button {
-      flex: 1;
-      padding: 6px 4px;
-      font-size: 11px;
-      border: 0;
-      border-radius: 7px;
-      font-weight: bold;
-      cursor: pointer;
+      flex: 1; padding: 6px 4px; font-size: 11px;
+      border: 0; border-radius: 7px; font-weight: bold; cursor: pointer;
     }
 
-    /* BARRA INFERIOR FIXA */
     .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      background: #131824;
-      border-top: 1px solid #263047;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-      padding: 6px 4px 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: #131824; border-top: 1px solid #263047;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      align-items: center; padding: 6px 4px 8px;
     }
     .bnav-btn {
-      background: transparent;
-      border: 0;
-      color: #94a3b8;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 11px;
-      font-weight: bold;
-      cursor: pointer;
+      background: transparent; border: 0; color: #94a3b8;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 11px; font-weight: bold; cursor: pointer;
     }
     .bnav-btn.active { color: #3b82f6; }
     .bnav-center {
-      width: 46px;
-      height: 46px;
-      margin: -18px auto 0;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #22c55e, #1877f2);
-      color: #fff;
-      border: 3px solid #0d1017;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      width: 46px; height: 46px; margin: -18px auto 0; border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #1877f2); color: #fff;
+      border: 3px solid #0d1017; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
     }
 
     .muted { color: #94a3b8; font-size: 13px; }
@@ -281,10 +207,7 @@
       padding: 5px 10px; border-radius: 999px; font-size: 12px;
     }
     .album-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
     }
     .album-item {
       background: #0d1017; border: 1px solid #283144;
@@ -315,7 +238,7 @@
       </div>
     </div>
 
-    <!-- TELA DE CADASTRO ÚNICO OU LOGIN POR PALAVRA-CHAVE -->
+    <!-- CADASTRO ÚNICO OU LOGIN POR PALAVRA-CHAVE -->
     <div id="authGateBox" class="panel">
       <div style="display:flex; gap:8px; margin-bottom:10px;">
         <button id="modeRegisterTab" class="blue" type="button" style="margin:0; padding:8px 12px; border:0; border-radius:8px; font-weight:bold; cursor:pointer;">Novo Cadastro</button>
@@ -324,14 +247,14 @@
 
       <div id="registerForm">
         <h3 style="margin-top:0;">Criar Perfil Único no FaceWave</h3>
-        <p class="muted">Nomes iguais não são permitidos. Guarde sua palavra-chave aleatória para entrar novamente caso desative ou saia.</p>
+        <p class="muted">Nomes iguais não são permitidos. Guarde a palavra-chave para voltar a entrar depois.</p>
 
         <label>Seu Nome Único</label>
         <input id="regName" type="text" placeholder="Ex.: Jean Carlos" autocomplete="off" />
 
         <label>Palavra-chave aleatória de acesso</label>
         <div class="key-row">
-          <input id="regPasskey" type="text" placeholder="Ex.: SOL-4821" autocomplete="off" />
+          <input id="regPasskey" type="text" value="SOL-4821" autocomplete="off" />
           <button id="btnGenPasskey" type="button" class="gray" style="margin:0; padding:10px 12px; border:0; border-radius:9px; font-weight:bold; cursor:pointer;">Gerar Nova</button>
         </div>
 
@@ -358,10 +281,10 @@
       <div id="loginForm" class="hidden">
         <h3 style="margin-top:0;">Entrar com Conta Cadastrada</h3>
         <label>Nome do Perfil</label>
-        <input id="loginName" type="text" placeholder="Digite seu nome cadastrado" autocomplete="off" />
+        <input id="loginName" type="text" placeholder="Digite o nome cadastrado" autocomplete="off" />
 
         <label>Palavra-chave</label>
-        <input id="loginPasskey" type="text" placeholder="Digite sua palavra-chave" autocomplete="off" />
+        <input id="loginPasskey" type="text" placeholder="Digite a palavra-chave" autocomplete="off" />
 
         <button id="btnDoLogin" class="action" type="button">Entrar</button>
         <p id="loginFeedback" class="muted"></p>
@@ -370,7 +293,6 @@
 
     <!-- APP PRINCIPAL -->
     <div id="mainApp" class="hidden">
-      <!-- 1. VITRINE DE PERFIS DE USUÁRIOS (GRADE 2 COLUNAS IGUAL À IMAGEM) -->
       <div id="sectionUsers">
         <div class="sub-filters">
           <button type="button" class="filter-pill active" data-filter="all">Popular</button>
@@ -380,18 +302,17 @@
         </div>
 
         <div id="friendRequestsBox" class="panel hidden" style="padding:10px; margin-bottom:10px;">
-          <strong>Solicitações de Amizade Recebidas:</strong>
+          <strong>Pedidos de Amizade Recebidos:</strong>
           <div id="friendRequestsList" class="muted" style="margin-top:6px;"></div>
         </div>
 
         <div id="usersFeed" class="showcase-grid"></div>
       </div>
 
-      <!-- 2. INICIAR LIVE -->
       <div id="sectionLive" class="panel hidden">
         <div class="live-header">
           <h3 style="margin:0;">Iniciar Live</h3>
-          <div class="viewer-badge">👁️ <span id="viewerCountNumber">0</span> assistindo</div>
+          <div class="viewer-badge">👁️ <span id="viewerCountNumber">0</span> a assistir</div>
         </div>
 
         <video id="liveVideo" autoplay muted playsinline></video>
@@ -403,7 +324,7 @@
 
         <div style="margin-top:14px; padding-top:12px; border-top:1px solid #283144;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <strong>Pessoas assistindo a Live</strong>
+            <strong>Pessoas a assistir à Live</strong>
             <div style="width:180px;">
               <label style="margin-top:0;">Limite na lista:</label>
               <select id="viewerLimitSelect" style="margin-top:2px; padding:6px;">
@@ -418,7 +339,6 @@
         </div>
       </div>
 
-      <!-- 3. FEED DE NOTÍCIAS DIÁRIAS -->
       <div id="sectionNews" class="panel hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <h3 style="margin:0;">Feed de Notícias Diárias</h3>
@@ -428,12 +348,11 @@
         <div id="dailyNewsFeed"></div>
       </div>
 
-      <!-- 4. MESSENGER -->
       <div id="sectionMessenger" class="panel hidden">
         <h3 style="margin-top:0;">Messenger</h3>
         <label>Conversar com:</label>
         <select id="messengerTarget">
-          <option value="">Selecione um amigo ou usuário online...</option>
+          <option value="">Selecione um contacto...</option>
         </select>
 
         <div id="messengerMessages" class="messenger-box"></div>
@@ -444,24 +363,23 @@
         </div>
       </div>
 
-      <!-- 5. MEU PERFIL + ÁLBUM DE FOTOS E VÍDEOS -->
       <div id="sectionMyProfile" class="panel hidden">
         <h3 style="margin-top:0;">Meu Perfil</h3>
         <div class="showcase-card" style="max-width:220px; margin-bottom:12px;">
           <div class="showcase-photo">
-            <img id="myPreviewImg" src="https://via.placeholder.com/300x400?text=Perfil" alt="Meu perfil" />
+            <img id="myPreviewImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Meu perfil" />
             <div class="showcase-gradient"></div>
             <span id="myPreviewBadge" class="status-tag online">
               <span class="dot"></span><span id="myPreviewStatusLabel">Online</span>
             </span>
             <div class="overlay-bottom">
-              <span id="myPreviewCity" class="city-chip">Global</span>
+              <span id="myPreviewCity" class="city-chip">Brasil</span>
               <div id="myPreviewName" class="card-title-overlay">Sem nome</div>
               <div id="myPreviewBio" class="card-sub-overlay"></div>
             </div>
           </div>
         </div>
-        <p class="muted" style="font-size:12px;">Sua palavra-chave de login: <code id="myPasskeyView"></code></p>
+        <p class="muted" style="font-size:12px;">Palavra-chave de login: <code id="myPasskeyView"></code></p>
 
         <label>Nome Único</label>
         <input id="editName" type="text" />
@@ -485,9 +403,8 @@
         <button id="btnUpdateProfile" class="action" type="button">Atualizar Meu Perfil</button>
         <span id="editFeedback" class="muted" style="margin-left:10px;"></span>
 
-        <!-- ÁLBUM DE FOTOS E VÍDEOS -->
         <div style="margin-top:20px; padding-top:14px; border-top:1px solid #283144;">
-          <h4 style="margin:0 0 6px;">Meu Álbum de Fotos e Vídeos</h4>
+          <h4 style="margin:0 0 6px;">Álbum de Fotos e Vídeos</h4>
           <p class="muted">Adicione fotos ou vídeos por link ou arquivo do aparelho.</p>
 
           <label>Tipo de mídia</label>
@@ -496,7 +413,7 @@
             <option value="video">Vídeo</option>
           </select>
 
-          <label>Link da foto/vídeo ou escolha arquivo</label>
+          <label>Link da foto/vídeo ou escolher arquivo</label>
           <input id="albumMediaUrl" type="url" placeholder="https://..." />
           <input id="albumMediaFile" type="file" accept="image/*,video/*" />
 
@@ -509,28 +426,26 @@
         </div>
       </div>
 
-      <!-- CHAMADA DE VÍDEO DIRETA -->
       <div id="callPanel" class="panel hidden">
         <h3 style="margin-top:0;">Chamada de Vídeo</h3>
-        <p id="callStatusText" class="muted">Conectando...</p>
+        <p id="callStatusText" class="muted">A ligar...</p>
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
           <div>
             <div class="muted">Você</div>
             <video id="callLocalVideo" autoplay muted playsinline></video>
           </div>
           <div>
-            <div class="muted">Contato</div>
+            <div class="muted">Contacto</div>
             <video id="callRemoteVideo" autoplay playsinline></video>
           </div>
         </div>
         <button id="btnEndCall" class="red action" type="button">Desligar Chamada</button>
       </div>
 
-      <!-- BARRA INFERIOR FIXA COM OS ÍCONES -->
       <nav class="bottom-nav">
         <button id="navUsers" class="bnav-btn active" type="button">
           <span>👥</span>
-          <span>Usuários</span>
+          <span>Utilizadores</span>
         </button>
         <button id="navNews" class="bnav-btn" type="button">
           <span>📰</span>
@@ -552,7 +467,604 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="./js/app.js?v=5"></script>
+  <script>
+    (function () {
+      const STORAGE_ACCOUNTS = "facewave_accounts_v6";
+      const STORAGE_ACTIVE_NAME = "facewave_active_name_v6";
+      const STORAGE_FRIENDS = "facewave_friends_v6";
+      const STORAGE_REQUESTS = "facewave_requests_v6";
+      const STORAGE_CHATS = "facewave_chats_v6";
+      const DEFAULT_AVATAR = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80";
+
+      const STARTER_PROFILES = [
+        {
+          id: "starter-1",
+          peerId: "demo-camila-br",
+          name: "Camila Rocha",
+          city: "Brasil",
+          photo: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80",
+          status: "online",
+          viewers: 163,
+          bio: "Bate-papo ao vivo e amizades",
+          isDemo: true
+        },
+        {
+          id: "starter-2",
+          peerId: "demo-sofia-es",
+          name: "Sofia Mendes",
+          city: "Espanha",
+          photo: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80",
+          status: "online",
+          viewers: 148,
+          bio: "Música e chamadas de vídeo",
+          isDemo: true
+        },
+        {
+          id: "starter-3",
+          peerId: "demo-laura-pt",
+          name: "Laura Lima",
+          city: "Portugal",
+          photo: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=500&q=80",
+          status: "online",
+          viewers: 183,
+          bio: "Por perto • Vamos conversar",
+          isDemo: true
+        },
+        {
+          id: "starter-4",
+          peerId: "demo-elena-us",
+          name: "Elena Vance",
+          city: "EUA",
+          photo: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=500&q=80",
+          status: "offline",
+          viewers: 92,
+          bio: "Volto mais tarde para live",
+          isDemo: true
+        }
+      ];
+
+      function safeParse(key, fallback) {
+        try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
+        catch { return fallback; }
+      }
+
+      let accounts = safeParse(STORAGE_ACCOUNTS, {});
+      let activeNameLower = localStorage.getItem(STORAGE_ACTIVE_NAME) || "";
+      let me = activeNameLower && accounts[activeNameLower] ? accounts[activeNameLower] : null;
+      let friends = safeParse(STORAGE_FRIENDS, []);
+      let requests = safeParse(STORAGE_REQUESTS, []);
+      let chats = safeParse(STORAGE_CHATS, {});
+
+      let liveViewersMap = {};
+      let isLiveBroadcasting = false;
+      let callStream = null;
+      let liveStream = null;
+      let pendingAlbumDataUrl = "";
+      let currentFilter = "all";
+
+      function makeId() {
+        return String(Date.now()) + "-" + Math.random().toString(36).slice(2, 8);
+      }
+
+      function setTopStatus(text) {
+        const el = document.getElementById("topStatus");
+        if (el) el.textContent = text;
+      }
+
+      function generateRandomPasskey() {
+        const words = ["SOL", "LUA", "VELOZ", "ONDA", "RAIO", "ESTRELA", "ROTA", "NOVA"];
+        const w = words[Math.floor(Math.random() * words.length)];
+        const num = Math.floor(1000 + Math.random() * 9000);
+        return `${w}-${num}`;
+      }
+
+      function persistAll() {
+        try {
+          if (me && me.name) {
+            accounts[me.name.trim().toLowerCase()] = me;
+            activeNameLower = me.name.trim().toLowerCase();
+            localStorage.setItem(STORAGE_ACTIVE_NAME, activeNameLower);
+          }
+          localStorage.setItem(STORAGE_ACCOUNTS, JSON.stringify(accounts));
+          localStorage.setItem(STORAGE_FRIENDS, JSON.stringify(friends));
+          localStorage.setItem(STORAGE_REQUESTS, JSON.stringify(requests));
+          localStorage.setItem(STORAGE_CHATS, JSON.stringify(chats));
+        } catch {
+          // Ignora erro de quota caso um ficheiro local grande seja escolhido
+        }
+      }
+
+      function esc(v = "") {
+        return String(v)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function getAllShowcaseUsers() {
+        const map = new Map();
+        Object.values(accounts).forEach((acc) => {
+          if (acc && acc.name && acc.name.trim().toLowerCase() !== (me?.name || "").trim().toLowerCase()) {
+            const key = "local-" + acc.name.trim().toLowerCase();
+            map.set(key, {
+              id: acc.id,
+              peerId: key,
+              name: acc.name,
+              city: acc.city || "Brasil",
+              photo: acc.photo || DEFAULT_AVATAR,
+              status: acc.status || "online",
+              bio: acc.bio || "",
+              viewers: 1
+            });
+          }
+        });
+        STARTER_PROFILES.forEach((sp) => {
+          if (!map.has(sp.peerId)) map.set(sp.peerId, sp);
+        });
+        return Array.from(map.values());
+      }
+
+      function isNameTaken(candidateName, ignoreCurrentName = "") {
+        const clean = candidateName.trim().toLowerCase();
+        const ignore = ignoreCurrentName.trim().toLowerCase();
+        if (!clean) return false;
+        if (clean !== ignore && accounts[clean]) return true;
+        return getAllShowcaseUsers().some((u) => (u.name || "").trim().toLowerCase() === clean);
+      }
+
+      function readMediaFile(inputEl, onDone) {
+        const file = inputEl.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => onDone(reader.result, file.type || "");
+        reader.readAsDataURL(file);
+      }
+
+      const regPasskeyInput = document.getElementById("regPasskey");
+      document.getElementById("btnGenPasskey").addEventListener("click", () => {
+        regPasskeyInput.value = generateRandomPasskey();
+        regPasskeyInput.focus();
+      });
+
+      document.getElementById("modeRegisterTab").addEventListener("click", () => {
+        document.getElementById("registerForm").classList.remove("hidden");
+        document.getElementById("loginForm").classList.add("hidden");
+        document.getElementById("modeRegisterTab").className = "blue";
+        document.getElementById("modeLoginTab").className = "gray";
+      });
+
+      document.getElementById("modeLoginTab").addEventListener("click", () => {
+        document.getElementById("loginForm").classList.remove("hidden");
+        document.getElementById("registerForm").classList.add("hidden");
+        document.getElementById("modeLoginTab").className = "blue";
+        document.getElementById("modeRegisterTab").className = "gray";
+      });
+
+      document.getElementById("regPhotoFile").addEventListener("change", (e) => {
+        readMediaFile(e.target, (dataUrl) => {
+          document.getElementById("regPhotoUrl").value = dataUrl;
+        });
+      });
+
+      document.getElementById("btnCreateProfile").addEventListener("click", () => {
+        const btn = document.getElementById("btnCreateProfile");
+        const feedback = document.getElementById("regFeedback");
+        btn.disabled = true;
+        feedback.textContent = "A guardar perfil...";
+
+        try {
+          const nameVal = document.getElementById("regName").value.trim();
+          const passkeyVal = regPasskeyInput.value.trim();
+
+          if (!nameVal) {
+            feedback.textContent = "Digite o seu nome.";
+            btn.disabled = false;
+            return;
+          }
+          if (isNameTaken(nameVal)) {
+            feedback.textContent = "Esse nome já existe. Escolha outro nome único.";
+            btn.disabled = false;
+            return;
+          }
+
+          me = {
+            id: makeId(),
+            name: nameVal,
+            passkey: passkeyVal || generateRandomPasskey(),
+            city: document.getElementById("regCity").value.trim() || "Brasil",
+            photo: document.getElementById("regPhotoUrl").value.trim() || DEFAULT_AVATAR,
+            status: document.getElementById("regStatus").value || "online",
+            bio: document.getElementById("regBio").value.trim() || "Disponível para conversar",
+            album: []
+          };
+
+          persistAll();
+          enterMainApp();
+        } catch (err) {
+          feedback.textContent = "Erro ao guardar: " + err.message;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById("btnDoLogin").addEventListener("click", () => {
+        const nameVal = document.getElementById("loginName").value.trim();
+        const keyVal = document.getElementById("loginPasskey").value.trim();
+        const found = accounts[nameVal.toLowerCase()];
+
+        if (!found || found.passkey !== keyVal) {
+          document.getElementById("loginFeedback").textContent = "Nome ou palavra-chave inválidos.";
+          return;
+        }
+
+        me = { ...found, status: "online" };
+        persistAll();
+        enterMainApp();
+      });
+
+      document.getElementById("btnDeactivateAccount").addEventListener("click", () => {
+        if (!me) return;
+        me.status = "offline";
+        persistAll();
+        localStorage.removeItem(STORAGE_ACTIVE_NAME);
+        me = null;
+        document.getElementById("mainApp").classList.add("hidden");
+        document.getElementById("btnDeactivateAccount").classList.add("hidden");
+        document.getElementById("authGateBox").classList.remove("hidden");
+        setTopStatus("Pronto para cadastrar");
+        regPasskeyInput.value = generateRandomPasskey();
+      });
+
+      function enterMainApp() {
+        document.getElementById("authGateBox").classList.add("hidden");
+        document.getElementById("mainApp").classList.remove("hidden");
+        document.getElementById("btnDeactivateAccount").classList.remove("hidden");
+        syncProfileInputs();
+        renderDailyNews();
+        switchSection("sectionUsers", "navUsers");
+        renderAll();
+      }
+
+      function syncProfileInputs() {
+        if (!me) return;
+        document.getElementById("editName").value = me.name;
+        document.getElementById("editCity").value = me.city;
+        document.getElementById("editPhotoUrl").value = me.photo?.startsWith("data:") ? "" : (me.photo || "");
+        document.getElementById("editStatus").value = me.status;
+        document.getElementById("editBio").value = me.bio || "";
+        document.getElementById("myPasskeyView").textContent = me.passkey;
+      }
+
+      function renderMyProfilePreview() {
+        if (!me) return;
+        const isOnline = me.status === "online";
+        document.getElementById("myPreviewImg").src = me.photo || DEFAULT_AVATAR;
+        document.getElementById("myPreviewName").textContent = me.name;
+        document.getElementById("myPreviewCity").textContent = me.city;
+        document.getElementById("myPreviewBio").textContent = me.bio || "";
+
+        const badge = document.getElementById("myPreviewBadge");
+        badge.classList.toggle("online", isOnline);
+        badge.classList.toggle("offline", !isOnline);
+        document.getElementById("myPreviewStatusLabel").textContent = isOnline ? "Online" : "Offline";
+        setTopStatus(`${me.name} • ${isOnline ? "Online" : "Offline"}`);
+      }
+
+      document.getElementById("editPhotoFile").addEventListener("change", (e) => {
+        readMediaFile(e.target, (dataUrl) => {
+          document.getElementById("editPhotoUrl").value = dataUrl;
+          me.photo = dataUrl;
+          persistAll();
+          renderMyProfilePreview();
+        });
+      });
+
+      document.getElementById("btnUpdateProfile").addEventListener("click", () => {
+        if (!me) return;
+        const newName = document.getElementById("editName").value.trim();
+        if (!newName) return;
+        if (isNameTaken(newName, me.name)) {
+          document.getElementById("editFeedback").textContent = "Nome já em uso por outro perfil.";
+          return;
+        }
+        const oldKey = me.name.trim().toLowerCase();
+        if (oldKey !== newName.toLowerCase()) delete accounts[oldKey];
+
+        me.name = newName;
+        me.city = document.getElementById("editCity").value.trim() || "Brasil";
+        const photoVal = document.getElementById("editPhotoUrl").value.trim();
+        if (photoVal) me.photo = photoVal;
+        me.status = document.getElementById("editStatus").value;
+        me.bio = document.getElementById("editBio").value.trim();
+
+        persistAll();
+        renderMyProfilePreview();
+        renderUsersFeed();
+        document.getElementById("editFeedback").textContent = "Perfil atualizado!";
+      });
+
+      document.getElementById("albumMediaFile").addEventListener("change", (e) => {
+        readMediaFile(e.target, (dataUrl, mimeType) => {
+          pendingAlbumDataUrl = dataUrl;
+          document.getElementById("albumMediaUrl").value = dataUrl;
+          if (mimeType.startsWith("video/")) document.getElementById("albumMediaType").value = "video";
+          else if (mimeType.startsWith("image/")) document.getElementById("albumMediaType").value = "image";
+        });
+      });
+
+      document.getElementById("btnAddAlbumMedia").addEventListener("click", () => {
+        if (!me) return;
+        const type = document.getElementById("albumMediaType").value;
+        const src = document.getElementById("albumMediaUrl").value.trim() || pendingAlbumDataUrl;
+        const caption = document.getElementById("albumCaption").value.trim();
+        if (!src) return;
+
+        me.album = me.album || [];
+        me.album.unshift({ id: makeId(), type, src, caption });
+        pendingAlbumDataUrl = "";
+        document.getElementById("albumMediaUrl").value = "";
+        document.getElementById("albumMediaFile").value = "";
+        document.getElementById("albumCaption").value = "";
+        persistAll();
+        renderAlbum();
+      });
+
+      function renderAlbum() {
+        const grid = document.getElementById("myAlbumGrid");
+        const items = me?.album || [];
+        if (!items.length) {
+          grid.innerHTML = `<p class="muted" style="grid-column:1/-1;">Nenhuma foto ou vídeo no álbum ainda.</p>`;
+          return;
+        }
+        grid.innerHTML = items.map((item) => `
+          <div class="album-item">
+            ${item.type === "video"
+              ? `<video src="${esc(item.src)}" controls playsinline></video>`
+              : `<img src="${esc(item.src)}" alt="${esc(item.caption || "Foto")}" />`
+            }
+            <div class="muted" style="margin-top:5px;">${esc(item.caption || "")}</div>
+          </div>
+        `).join("");
+      }
+
+      const navItems = [
+        { btn: "navUsers", sec: "sectionUsers" },
+        { btn: "navNews", sec: "sectionNews" },
+        { btn: "navLive", sec: "sectionLive" },
+        { btn: "navMessenger", sec: "sectionMessenger" },
+        { btn: "navMyProfile", sec: "sectionMyProfile" }
+      ];
+
+      function switchSection(targetSecId, targetBtnId) {
+        navItems.forEach(({ btn, sec }) => {
+          document.getElementById(sec).classList.toggle("hidden", sec !== targetSecId);
+          document.getElementById(btn).classList.toggle("active", btn === targetBtnId);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navItems.forEach(({ btn, sec }) => {
+        document.getElementById(btn).addEventListener("click", () => switchSection(sec, btn));
+      });
+
+      document.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          currentFilter = pill.dataset.filter || "all";
+          renderUsersFeed();
+        });
+      });
+
+      function renderDailyNews() {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("pt-PT", { day: "2-digit", month: "2-digit", year: "numeric" });
+        document.getElementById("newsDateLabel").textContent = `Atualizado em ${dateStr}`;
+        const items = [
+          { title: "Vitrine de perfis e chamadas diretas", body: "Perfis online mostram o selo verde e o botão de câmara para ligar." },
+          { title: "Acesso com palavra-chave", body: "Guarde a sua palavra-chave para entrar novamente quando quiser." },
+          { title: "Álbum pessoal de fotos e vídeos", body: "Adicione registos por ligação ou ficheiro direto no seu perfil." }
+        ];
+        document.getElementById("dailyNewsFeed").innerHTML = items.map((n, i) => `
+          <div class="news-card">
+            <strong>${i + 1}. ${esc(n.title)}</strong>
+            <p class="muted" style="margin:6px 0 0;">${esc(n.body)}</p>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("btnStartLive").addEventListener("click", async () => {
+        try {
+          liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          document.getElementById("liveVideo").srcObject = liveStream;
+          isLiveBroadcasting = true;
+          liveViewersMap[me.id] = { peerId: me.id, name: `${me.name} (Host)` };
+          renderLiveViewers();
+          document.getElementById("liveInfo").textContent = "Está ao vivo agora!";
+        } catch (err) {
+          document.getElementById("liveInfo").textContent = "Erro ao abrir câmara: " + err.message;
+        }
+      });
+
+      document.getElementById("btnStopLive").addEventListener("click", () => {
+        if (liveStream) {
+          liveStream.getTracks().forEach((t) => t.stop());
+          liveStream = null;
+        }
+        isLiveBroadcasting = false;
+        liveViewersMap = {};
+        document.getElementById("liveVideo").srcObject = null;
+        document.getElementById("liveInfo").textContent = "Live encerrada.";
+        renderLiveViewers();
+      });
+
+      document.getElementById("viewerLimitSelect").addEventListener("change", renderLiveViewers);
+
+      function renderLiveViewers() {
+        const viewers = Object.values(liveViewersMap);
+        document.getElementById("viewerCountNumber").textContent = String(viewers.length);
+        const limitVal = document.getElementById("viewerLimitSelect").value;
+        const visible = limitVal === "all" ? viewers : viewers.slice(0, Number(limitVal));
+        const ul = document.getElementById("liveViewersList");
+        if (!visible.length) {
+          ul.innerHTML = `<li class="muted">${isLiveBroadcasting ? "A aguardar espetadores..." : "Sem espetadores no momento."}</li>`;
+          return;
+        }
+        ul.innerHTML = visible.map((v) => `<li class="viewer-pill">👤 ${esc(v.name)}</li>`).join("");
+      }
+
+      window.sendFriendRequest = (targetPeerId) => {
+        const target = getAllShowcaseUsers().find((u) => u.peerId === targetPeerId);
+        if (!target) return;
+        if (!friends.some((f) => f.peerId === targetPeerId)) {
+          friends.push(target);
+          persistAll();
+          renderUsersFeed();
+          renderMessengerSelect();
+        }
+      };
+
+      window.directVideoCall = async (targetPeerId) => {
+        const target = getAllShowcaseUsers().find((u) => u.peerId === targetPeerId);
+        try {
+          callStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          document.getElementById("callPanel").classList.remove("hidden");
+          document.getElementById("callLocalVideo").srcObject = callStream;
+          document.getElementById("callStatusText").textContent = "Chamada de vídeo ativa com " + (target?.name || "contacto");
+        } catch (err) {
+          alert("Erro ao abrir câmara: " + err.message);
+        }
+      };
+
+      document.getElementById("btnEndCall").addEventListener("click", () => {
+        if (callStream) {
+          callStream.getTracks().forEach((t) => t.stop());
+          callStream = null;
+        }
+        document.getElementById("callLocalVideo").srcObject = null;
+        document.getElementById("callPanel").classList.add("hidden");
+      });
+
+      window.openMessengerWith = (targetPeerId) => {
+        switchSection("sectionMessenger", "navMessenger");
+        document.getElementById("messengerTarget").value = targetPeerId;
+        renderMessengerThread(targetPeerId);
+      };
+
+      function renderUsersFeed() {
+        const feed = document.getElementById("usersFeed");
+        let list = getAllShowcaseUsers();
+        if (currentFilter === "online") list = list.filter((u) => u.status === "online");
+        else if (currentFilter === "friends") list = list.filter((u) => friends.some((f) => f.peerId === u.peerId));
+
+        if (!list.length) {
+          feed.innerHTML = `<p class="muted" style="grid-column:1/-1;">Nenhum perfil encontrado neste filtro.</p>`;
+          return;
+        }
+
+        feed.innerHTML = list.map((u) => {
+          const isOnline = u.status === "online";
+          const isFriend = friends.some((f) => f.peerId === u.peerId);
+          const viewCount = u.viewers || (isOnline ? 1 : 0);
+          return `
+            <div class="showcase-card">
+              <div class="showcase-photo">
+                <img src="${esc(u.photo || DEFAULT_AVATAR)}" alt="${esc(u.name)}" />
+                <div class="showcase-gradient"></div>
+                <span class="status-tag ${isOnline ? "online" : "offline"}">
+                  <span class="dot"></span>${isOnline ? "Online" : "Offline"}
+                </span>
+                <span class="view-pill">👤 ${viewCount}</span>
+                <div class="overlay-bottom">
+                  <span class="city-chip">${esc(u.city || "Global")}</span>
+                  <div class="card-title-overlay">${esc(u.name)}</div>
+                  <div class="card-sub-overlay">${esc(u.bio || "")}</div>
+                </div>
+                <button
+                  type="button"
+                  class="cam-call-btn"
+                  title="Ligar por vídeo"
+                  ${!isOnline ? "disabled" : ""}
+                  onclick="directVideoCall('${esc(u.peerId)}')"
+                >📷</button>
+              </div>
+              <div class="card-footer-actions">
+                <button
+                  type="button"
+                  class="${isFriend ? "gray" : "blue"}"
+                  onclick="sendFriendRequest('${esc(u.peerId)}')"
+                >${isFriend ? "Amigos ✓" : "+ Amigo"}</button>
+                <button
+                  type="button"
+                  class="gray"
+                  onclick="openMessengerWith('${esc(u.peerId)}')"
+                >Messenger</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderMessengerSelect() {
+        const select = document.getElementById("messengerTarget");
+        const currentVal = select.value;
+        const all = getAllShowcaseUsers();
+        select.innerHTML = `<option value="">Selecione um contacto...</option>` +
+          all.map((u) => `<option value="${esc(u.peerId)}">${esc(u.name)} (${u.status === "online" ? "Online" : "Offline"})</option>`).join("");
+        if (currentVal && all.some((u) => u.peerId === currentVal)) select.value = currentVal;
+      }
+
+      function renderMessengerThread(targetPeerId) {
+        const box = document.getElementById("messengerMessages");
+        const list = chats[targetPeerId] || [];
+        if (!list.length) {
+          box.innerHTML = `<div class="muted">Sem mensagens ainda. Comece a conversa!</div>`;
+          return;
+        }
+        box.innerHTML = list.map((m) => `<div class="msg-item"><strong>${esc(m.sender)}:</strong> ${esc(m.text)}</div>`).join("");
+        box.scrollTop = box.scrollHeight;
+      }
+
+      document.getElementById("messengerTarget").addEventListener("change", (e) => {
+        renderMessengerThread(e.target.value);
+      });
+
+      document.getElementById("btnSendMessenger").addEventListener("click", sendMessengerMessage);
+      document.getElementById("messengerInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") sendMessengerMessage();
+      });
+
+      function sendMessengerMessage() {
+        const targetPeerId = document.getElementById("messengerTarget").value;
+        const input = document.getElementById("messengerInput");
+        const text = input.value.trim();
+        if (!text) return;
+        if (!targetPeerId) {
+          alert("Escolha alguém no Messenger primeiro.");
+          return;
+        }
+        chats[targetPeerId] = chats[targetPeerId] || [];
+        chats[targetPeerId].push({ sender: me.name, text });
+        persistAll();
+        renderMessengerThread(targetPeerId);
+        input.value = "";
+      }
+
+      function renderAll() {
+        renderMyProfilePreview();
+        renderAlbum();
+        renderUsersFeed();
+        renderLiveViewers();
+        renderMessengerSelect();
+      }
+
+      if (me) {
+        enterMainApp();
+      } else {
+        setTopStatus("Pronto para cadastrar");
+      }
+    })();
+  </script>
 </body>
 </html>
