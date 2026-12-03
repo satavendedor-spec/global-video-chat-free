@@ -3,63 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FaceWave — Social, Live & Vídeo</title>
+  <title>FaceWave — Live, Vídeo & Perfis</title>
   <style>
     * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
-      background: #0f131a;
+      background: #0d1017;
       color: #f3f4f6;
       margin: 0;
-      padding: 14px;
+      padding: 0 0 84px 0;
     }
-    .app-wrap { max-width: 980px; margin: 0 auto; }
+    .app-wrap { max-width: 680px; margin: 0 auto; padding: 10px; }
     .topbar {
-      background: #1877f2;
+      background: linear-gradient(135deg, #1877f2, #0f56b3);
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .brand { font-size: 20px; font-weight: bold; }
+    .brand { font-size: 20px; font-weight: bold; letter-spacing: 0.3px; }
+    .sub-filters {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #1f2636;
+    }
+    .filter-pill {
+      background: transparent;
+      border: 0;
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 4px 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+    }
+    .filter-pill.active {
+      color: #fff;
+    }
+    .filter-pill.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 3px;
+      border-radius: 99px;
+      background: #1877f2;
+    }
     .panel {
-      background: #181d28;
-      border: 1px solid #283144;
+      background: #161b26;
+      border: 1px solid #252e42;
       border-radius: 14px;
       padding: 14px;
       margin-bottom: 12px;
-    }
-    .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 560px) {
-      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
-    }
-    .tab-btn {
-      background: #181d28;
-      color: #cbd5e1;
-      border: 1px solid #2b354b;
-      border-radius: 12px;
-      padding: 10px 6px;
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-size: 12px;
-    }
-    .tab-btn.active {
-      background: #1877f2;
-      color: #fff;
-      border-color: #1877f2;
     }
     .hidden { display: none !important; }
     label { display: block; font-size: 13px; color: #cbd5e1; margin-top: 8px; }
@@ -68,7 +72,7 @@
       padding: 10px;
       border-radius: 9px;
       border: 1px solid #303b52;
-      background: #0f131a;
+      background: #0d1017;
       color: #fff;
       margin-top: 4px;
     }
@@ -85,59 +89,111 @@
       color: #06130a;
     }
     button.blue { background: #1877f2; color: #fff; }
-    button.gray { background: #334155; color: #fff; }
+    button.gray { background: #2c364b; color: #fff; }
     button.red { background: #ef4444; color: #fff; }
-    .feed-grid {
+
+    /* GRADE DE 2 COLUNAS ESTILO BIGO LIVE / VITRINE */
+    .showcase-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
-    .user-card {
-      background: #0f131a;
-      border: 1px solid #283144;
-      border-radius: 14px;
+    .showcase-card {
+      position: relative;
+      border-radius: 12px;
       overflow: hidden;
-      padding-bottom: 10px;
+      background: #1a2030;
+      border: 1px solid #263047;
     }
-    .photo-stage {
+    .showcase-photo {
       position: relative;
       width: 100%;
-      height: 205px;
-      background: #090c10;
+      aspect-ratio: 3 / 4;
+      background: #0b0e14;
     }
-    .photo-stage img {
+    .showcase-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+    .showcase-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.12) 48%, rgba(0,0,0,0.35) 100%);
+      pointer-events: none;
+    }
     .status-tag {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(0, 0, 0, 0.78);
-      padding: 4px 9px;
+      top: 7px;
+      left: 7px;
+      background: rgba(0, 0, 0, 0.72);
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: bold;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; }
     .online .dot { background: #22c55e; }
     .offline .dot { background: #9ca3af; }
+    .view-pill {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: bold;
+      color: #fff;
+    }
+    .overlay-bottom {
+      position: absolute;
+      left: 8px;
+      right: 46px;
+      bottom: 8px;
+      z-index: 2;
+    }
+    .city-chip {
+      display: inline-block;
+      background: rgba(24, 119, 242, 0.85);
+      color: #fff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-bottom: 3px;
+    }
+    .card-title-overlay {
+      font-size: 13px;
+      font-weight: bold;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-sub-overlay {
+      font-size: 11px;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .cam-call-btn {
       position: absolute;
-      right: 8px;
-      bottom: 8px;
-      width: 38px;
-      height: 38px;
+      right: 7px;
+      bottom: 7px;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 2px solid #fff;
       background: #1877f2;
       color: #fff;
-      font-size: 17px;
+      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -145,15 +201,67 @@
     }
     .cam-call-btn:disabled {
       background: #475569;
-      opacity: 0.65;
+      opacity: 0.6;
       cursor: not-allowed;
     }
-    .card-info { padding: 10px; }
-    .card-btns { display: flex; gap: 6px; padding: 0 10px; }
-    .card-btns button {
-      flex: 1; margin-top: 4px; padding: 8px; font-size: 12px;
-      border-radius: 8px; border: 0; font-weight: bold; cursor: pointer;
+    .card-footer-actions {
+      display: flex;
+      gap: 4px;
+      padding: 6px;
+      background: #131824;
     }
+    .card-footer-actions button {
+      flex: 1;
+      padding: 6px 4px;
+      font-size: 11px;
+      border: 0;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* BARRA INFERIOR FIXA */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: #131824;
+      border-top: 1px solid #263047;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 6px 4px 8px;
+    }
+    .bnav-btn {
+      background: transparent;
+      border: 0;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .bnav-btn.active { color: #3b82f6; }
+    .bnav-center {
+      width: 46px;
+      height: 46px;
+      margin: -18px auto 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #1877f2);
+      color: #fff;
+      border: 3px solid #0d1017;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
     .muted { color: #94a3b8; font-size: 13px; }
     video { width: 100%; max-height: 260px; border-radius: 12px; background: #000; }
     .live-header {
@@ -161,7 +269,7 @@
       align-items: center; gap: 10px; margin-bottom: 10px;
     }
     .viewer-badge {
-      background: #0f131a; border: 1px solid #2e3b54;
+      background: #0d1017; border: 1px solid #2e3b54;
       padding: 6px 12px; border-radius: 999px; font-weight: bold; font-size: 13px;
     }
     .viewer-list {
@@ -169,32 +277,32 @@
       display: flex; flex-wrap: wrap; gap: 6px;
     }
     .viewer-pill {
-      background: #0f131a; border: 1px solid #283144;
+      background: #0d1017; border: 1px solid #283144;
       padding: 5px 10px; border-radius: 999px; font-size: 12px;
     }
     .album-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
       margin-top: 10px;
     }
     .album-item {
-      background: #0f131a; border: 1px solid #283144;
+      background: #0d1017; border: 1px solid #283144;
       border-radius: 10px; overflow: hidden; padding: 6px;
     }
     .album-item img, .album-item video {
       width: 100%; height: 130px; object-fit: cover; border-radius: 8px;
     }
     .news-card {
-      background: #0f131a; border: 1px solid #283144;
+      background: #0d1017; border: 1px solid #283144;
       border-radius: 12px; padding: 12px; margin-bottom: 10px;
     }
     .messenger-box {
-      height: 200px; overflow-y: auto; background: #0f131a;
+      height: 210px; overflow-y: auto; background: #0d1017;
       border: 1px solid #283144; border-radius: 10px; padding: 10px; margin: 10px 0;
     }
     .msg-item { margin-bottom: 8px; font-size: 14px; }
-    code { background: #0f131a; padding: 2px 6px; border-radius: 6px; color: #86efac; }
+    code { background: #0d1017; padding: 2px 6px; border-radius: 6px; color: #86efac; }
   </style>
 </head>
 <body>
@@ -203,7 +311,7 @@
       <div class="brand">FaceWave</div>
       <div style="display:flex; align-items:center; gap:8px;">
         <small id="topStatus">Pronto para cadastrar</small>
-        <button id="btnDeactivateAccount" class="gray hidden" type="button" style="margin:0; padding:6px 10px; border:0; border-radius:8px; cursor:pointer; font-size:12px; font-weight:bold;">Desativar / Sair</button>
+        <button id="btnDeactivateAccount" class="gray hidden" type="button" style="margin:0; padding:6px 10px; border:0; border-radius:8px; cursor:pointer; font-size:11px; font-weight:bold;">Sair</button>
       </div>
     </div>
 
@@ -214,7 +322,6 @@
         <button id="modeLoginTab" class="gray" type="button" style="margin:0; padding:8px 12px; border:0; border-radius:8px; font-weight:bold; cursor:pointer;">Já Sou Cadastrado (Login)</button>
       </div>
 
-      <!-- NOVO CADASTRO (NOME ÚNICO + PALAVRA-CHAVE ALEATÓRIA EDITÁVEL) -->
       <div id="registerForm">
         <h3 style="margin-top:0;">Criar Perfil Único no FaceWave</h3>
         <p class="muted">Nomes iguais não são permitidos. Guarde sua palavra-chave aleatória para entrar novamente caso desative ou saia.</p>
@@ -222,7 +329,7 @@
         <label>Seu Nome Único</label>
         <input id="regName" type="text" placeholder="Ex.: Jean Carlos" autocomplete="off" />
 
-        <label>Palavra-chave aleatória de acesso (pode editar ou gerar nova)</label>
+        <label>Palavra-chave aleatória de acesso</label>
         <div class="key-row">
           <input id="regPasskey" type="text" placeholder="Ex.: SOL-4821" autocomplete="off" />
           <button id="btnGenPasskey" type="button" class="gray" style="margin:0; padding:10px 12px; border:0; border-radius:9px; font-weight:bold; cursor:pointer;">Gerar Nova</button>
@@ -248,7 +355,6 @@
         <p id="regFeedback" class="muted"></p>
       </div>
 
-      <!-- LOGIN PARA QUEM JÁ É CADASTRADO -->
       <div id="loginForm" class="hidden">
         <h3 style="margin-top:0;">Entrar com Conta Cadastrada</h3>
         <label>Nome do Perfil</label>
@@ -264,39 +370,24 @@
 
     <!-- APP PRINCIPAL -->
     <div id="mainApp" class="hidden">
-      <div class="nav-tabs">
-        <button id="tabUsers" class="tab-btn active" type="button">
-          <span>👥</span>
-          <span>Perfil de Usuários</span>
-        </button>
-        <button id="tabLive" class="tab-btn" type="button">
-          <span>📹</span>
-          <span>Iniciar Live</span>
-        </button>
-        <button id="tabNews" class="tab-btn" type="button">
-          <span>📰</span>
-          <span>Notícias</span>
-        </button>
-        <button id="tabMyProfile" class="tab-btn" type="button">
-          <span>🙋</span>
-          <span>Meu Perfil</span>
-        </button>
-      </div>
-
-      <!-- 1. PERFIL DE USUÁRIOS -->
-      <div id="sectionUsers" class="panel">
-        <h3 style="margin-top:0;">Perfil de Usuários</h3>
-        <p class="muted">Toque no ícone de câmera sobre a foto de quem está Online para ligar direto, ou envie solicitação de amizade.</p>
-
-        <div style="margin-bottom:12px;">
-          <strong>Solicitações de Amizade Recebidas:</strong>
-          <div id="friendRequestsList" class="muted" style="margin-top:6px;">Nenhuma solicitação pendente.</div>
+      <!-- 1. VITRINE DE PERFIS DE USUÁRIOS (GRADE 2 COLUNAS IGUAL À IMAGEM) -->
+      <div id="sectionUsers">
+        <div class="sub-filters">
+          <button type="button" class="filter-pill active" data-filter="all">Popular</button>
+          <button type="button" class="filter-pill" data-filter="online">Online agora</button>
+          <button type="button" class="filter-pill" data-filter="friends">Amigos</button>
+          <button type="button" class="filter-pill" data-filter="global">Explorar</button>
         </div>
 
-        <div id="usersFeed" class="feed-grid"></div>
+        <div id="friendRequestsBox" class="panel hidden" style="padding:10px; margin-bottom:10px;">
+          <strong>Solicitações de Amizade Recebidas:</strong>
+          <div id="friendRequestsList" class="muted" style="margin-top:6px;"></div>
+        </div>
+
+        <div id="usersFeed" class="showcase-grid"></div>
       </div>
 
-      <!-- 2. INICIAR LIVE + CONTADOR + LISTA COM LIMITE DE EXIBIÇÃO -->
+      <!-- 2. INICIAR LIVE -->
       <div id="sectionLive" class="panel hidden">
         <div class="live-header">
           <h3 style="margin:0;">Iniciar Live</h3>
@@ -313,7 +404,7 @@
         <div style="margin-top:14px; padding-top:12px; border-top:1px solid #283144;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
             <strong>Pessoas assistindo a Live</strong>
-            <div style="width:190px;">
+            <div style="width:180px;">
               <label style="margin-top:0;">Limite na lista:</label>
               <select id="viewerLimitSelect" style="margin-top:2px; padding:6px;">
                 <option value="5">Mostrar até 5</option>
@@ -333,27 +424,44 @@
           <h3 style="margin:0;">Feed de Notícias Diárias</h3>
           <span id="newsDateLabel" class="muted"></span>
         </div>
-        <p class="muted">Atualização diária automática com destaques do dia.</p>
+        <p class="muted">Atualização diária automática.</p>
         <div id="dailyNewsFeed"></div>
       </div>
 
-      <!-- 4. MEU PERFIL + ÁLBUM DE FOTOS E VÍDEOS -->
+      <!-- 4. MESSENGER -->
+      <div id="sectionMessenger" class="panel hidden">
+        <h3 style="margin-top:0;">Messenger</h3>
+        <label>Conversar com:</label>
+        <select id="messengerTarget">
+          <option value="">Selecione um amigo ou usuário online...</option>
+        </select>
+
+        <div id="messengerMessages" class="messenger-box"></div>
+
+        <div style="display:flex; gap:8px;">
+          <input id="messengerInput" type="text" placeholder="Escreva uma mensagem no Messenger..." style="margin-top:0;" />
+          <button id="btnSendMessenger" class="blue" type="button" style="margin-top:0; border:0; border-radius:9px; padding:0 16px; font-weight:bold; cursor:pointer;">Enviar</button>
+        </div>
+      </div>
+
+      <!-- 5. MEU PERFIL + ÁLBUM DE FOTOS E VÍDEOS -->
       <div id="sectionMyProfile" class="panel hidden">
         <h3 style="margin-top:0;">Meu Perfil</h3>
-        <div class="user-card" style="max-width:250px; margin-bottom:12px;">
-          <div class="photo-stage">
-            <img id="myPreviewImg" src="https://via.placeholder.com/300x360?text=Perfil" alt="Meu perfil" />
+        <div class="showcase-card" style="max-width:220px; margin-bottom:12px;">
+          <div class="showcase-photo">
+            <img id="myPreviewImg" src="https://via.placeholder.com/300x400?text=Perfil" alt="Meu perfil" />
+            <div class="showcase-gradient"></div>
             <span id="myPreviewBadge" class="status-tag online">
               <span class="dot"></span><span id="myPreviewStatusLabel">Online</span>
             </span>
-          </div>
-          <div class="card-info">
-            <strong id="myPreviewName">Sem nome</strong>
-            <div id="myPreviewCity" class="muted">Global</div>
-            <div class="muted" style="font-size:12px; margin-top:4px;">Palavra-chave: <code id="myPasskeyView"></code></div>
-            <p id="myPreviewBio" class="muted" style="margin:6px 0 0;"></p>
+            <div class="overlay-bottom">
+              <span id="myPreviewCity" class="city-chip">Global</span>
+              <div id="myPreviewName" class="card-title-overlay">Sem nome</div>
+              <div id="myPreviewBio" class="card-sub-overlay"></div>
+            </div>
           </div>
         </div>
+        <p class="muted" style="font-size:12px;">Sua palavra-chave de login: <code id="myPasskeyView"></code></p>
 
         <label>Nome Único</label>
         <input id="editName" type="text" />
@@ -418,26 +526,33 @@
         <button id="btnEndCall" class="red action" type="button">Desligar Chamada</button>
       </div>
 
-      <!-- MESSENGER -->
-      <div id="messengerPanel" class="panel">
-        <h3 style="margin-top:0;">Messenger</h3>
-        <label>Conversar com:</label>
-        <select id="messengerTarget">
-          <option value="">Selecione um amigo ou usuário online...</option>
-        </select>
-
-        <div id="messengerMessages" class="messenger-box"></div>
-
-        <div style="display:flex; gap:8px;">
-          <input id="messengerInput" type="text" placeholder="Escreva uma mensagem no Messenger..." style="margin-top:0;" />
-          <button id="btnSendMessenger" class="blue" type="button" style="margin-top:0; border:0; border-radius:9px; padding:0 16px; font-weight:bold; cursor:pointer;">Enviar</button>
-        </div>
-      </div>
+      <!-- BARRA INFERIOR FIXA COM OS ÍCONES -->
+      <nav class="bottom-nav">
+        <button id="navUsers" class="bnav-btn active" type="button">
+          <span>👥</span>
+          <span>Usuários</span>
+        </button>
+        <button id="navNews" class="bnav-btn" type="button">
+          <span>📰</span>
+          <span>Notícias</span>
+        </button>
+        <button id="navLive" class="bnav-btn" type="button">
+          <div class="bnav-center">📹</div>
+          <span>Live</span>
+        </button>
+        <button id="navMessenger" class="bnav-btn" type="button">
+          <span>💬</span>
+          <span>Messenger</span>
+        </button>
+        <button id="navMyProfile" class="bnav-btn" type="button">
+          <span>🙋</span>
+          <span>Meu Perfil</span>
+        </button>
+      </nav>
     </div>
   </div>
 
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="./js/app.js?v=4"></script>
+  <script src="./js/app.js?v=5"></script>
 </body>
-  </html>
-        
+</html>
